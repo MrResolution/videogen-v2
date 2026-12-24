@@ -1,0 +1,28 @@
+{
+  "name": "finel-video-studio",
+  "version": "1.0.0",
+  "description": "Code-made finance story videos: Remotion, Blender and a synthesised score",
+  "scripts": {
+    "new": "node engine/new_episode.mjs",
+    "studio": "remotion studio",
+    "check": "tsc --noEmit",
+    "stills": "node engine/stills.mjs",
+    "render": "node engine/render.mjs",
+    "setup": "bash setup.sh"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.478",
+    "@remotion/cli": "4.0.478",
+    "@remotion/renderer": "4.0.478",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.478"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/web": "0.0.166",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "private": true
+}

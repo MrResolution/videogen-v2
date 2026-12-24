@@ -1,0 +1,13 @@
+node_modules/
+.venv/
+__pycache__/
+out/
+*.log
+.env
+.env.*
+.claude/settings.local.json
+# rebuilt by the pipeline (docs/PIPELINE.md)
+public/*/raw/
+public/ep01/full/*.png
+public/*/audio/*.wav
+episodes/*/characters/preview.png
