@@ -1,4 +1,4 @@
-"""python3 sheet.py <stills_dir> <out_prefix> [cols] [rows]: tile stills into labelled contact sheets."""
+"""python3 engine/contact_sheet.py <stills_dir> <out_prefix> [cols] [rows]: tile stills into labelled contact sheets."""
 import sys, glob, os
 from PIL import Image, ImageDraw, ImageFont
 fs=sorted(glob.glob(sys.argv[1]+"/t*.jpeg")); C=int(sys.argv[3]) if len(sys.argv)>3 else 3; R=int(sys.argv[4]) if len(sys.argv)>4 else 4

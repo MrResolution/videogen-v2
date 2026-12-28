@@ -1,4 +1,4 @@
-// Check frames before a full render:  node engine/stills.mjs episodes/ep03-slug <out_dir> <t1> <t2> ...   (story seconds)
+// Check frames before a full render:  node engine/stills.mjs episodes/ep03-slug <out_dir> <t1> <t2> ...   (story seconds)   SCALE=1 for full size, default half
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
 import path from "path"; import fs from "fs"; import { fileURLToPath } from "url";

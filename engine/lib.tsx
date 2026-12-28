@@ -62,8 +62,8 @@ export const Finish = ({ o = 0.5, v = 0.32 }) => (
 );
 
 // ------------------------------------------------------------ people (Pup is in props.tsx)
-/** An anonymous office silhouette, hands on head. */
-export const Worker = ({ x, y, h, seed, panic }: { x: number; y: number; h: number; seed: number; panic: number }) => {
+/** A plain cut-out figure: a stand-in until the real characters exist, or a crowd. `c` colours the top, panic 0 to 1 puts the hands on the head. */
+export const Worker = ({ x, y, h, seed = 1, panic = 0, c }: { x: number; y: number; h: number; seed?: number; panic?: number; c?: string }) => {
   const q = twos(useT()), j = Math.sin(q * 9 + seed * 4) * panic, a = 60 * panic;
   const limbs = (w: number, c: string) => (
     <g stroke={c} fill={c} strokeLinecap="round" strokeLinejoin="round" transform={`rotate(${j * 3} 100 400)`}>
@@ -74,7 +74,7 @@ export const Worker = ({ x, y, h, seed, panic }: { x: number; y: number; h: numb
       <path d={`M80 258 L${74 - j * 8} 396 M120 258 L${126 - j * 8} 396`} strokeWidth={34 + w} />
     </g>
   );
-  return <svg width={h * 0.5} height={h} viewBox="0 0 200 420" style={{ position: "absolute", left: x - h * 0.25, top: y - h, overflow: "visible", filter: "drop-shadow(7px 9px 6px rgba(15,13,10,.4))" }}>{limbs(18, CARD)}{limbs(0, "#3a3b3e")}</svg>;
+  return <svg width={h * 0.5} height={h} viewBox="0 0 200 420" style={{ position: "absolute", left: x - h * 0.25, top: y - h, overflow: "visible", filter: "drop-shadow(7px 9px 6px rgba(15,13,10,.4))" }}>{limbs(18, CARD)}{limbs(0, "#3a3b3e")}{c ? <path d="M62 118 Q100 98 138 118 L146 258 L54 258 Z" transform={`rotate(${j * 3} 100 400)`} fill={c} stroke={c} strokeWidth={12} strokeLinejoin="round" /> : null}</svg>;
 };
 
 // ------------------------------------------------------------ paper stage and props

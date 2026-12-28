@@ -32,7 +32,7 @@ How to ask:
 
 ## Stage 3: The brief
 
-Run `npm run new -- epNN slug` with the next free number, and save `brief.md` in the new folder: title, style, angle, character, takeaway, length, assumptions, and a **Status** line with the current stage. Update Status after each stage, so another session can pick up where this one stopped. Tell them the plan in three or four lines and go straight on to the reference frames.
+If `node_modules/` or `.venv/` is missing, run `bash setup.sh` first. Then run `npm run new -- epNN slug` with the next free number and a short name for the story, such as `the-refund`, and save `brief.md` in the new folder: title, style, angle, character, takeaway, length, assumptions, and a **Status** line with the current stage. Update Status after each stage, so another session can pick up where this one stopped. Tell them the plan in three or four lines and go straight on to the reference frames.
 
 ## Stage 4: Five reference frames. *They approve them*
 
@@ -45,10 +45,12 @@ Run `npm run new -- epNN slug` with the next free number, and save `brief.md` in
 5. **The big number,** or the last image
 
 How to make them:
-- Replace the example shots in the new episode's `story.tsx` with five shots of 4 seconds each, set `end` to 20, and render one still from each: `npm run stills -- episodes/epNN-slug /tmp/epNN-frames 2.5 6.5 10.5 14.5 18.5`. For an experimental style, read `styles/README.md` first and match its test frame.
-- Build at least one new place for this story in `sets.py`, at preview quality (`SAMPLES=8 PCT=50`), then bake it.
-- The characters don't exist yet. Use a stand-in (`Worker` from `engine/lib`, or the template's cut-out) and say it's a stand-in. Don't pay for generated images here unless they agree to the cost.
-- Use only figures you have checked. Otherwise show a plain "$?" and say the number comes with the script.
+- Replace the example shots in the new episode's `story.tsx` with five shots of 4 seconds each, empty `LEAKS`, and set `end` to 20 in `episode.json`. Leave `mix.py` for later.
+- Render one full-size still from each: `SCALE=1 npm run stills -- episodes/epNN-slug /tmp/epNN-frames 2.5 6.5 10.5 14.5 18.5`. To see them together: `python3 engine/contact_sheet.py /tmp/epNN-frames /tmp/epNN-sheet 3 2`. For an experimental style, read `styles/README.md` first and match its test frame.
+- Build at least one new place for this story in `sets.py`. Add its name to `bake` in `episode.json`: under `dark` if it's lit at night, and its near layer under `blur`. Then run `SAMPLES=8 PCT=50 engine/render_sets.sh episodes/epNN-slug <place>` and `python3 engine/bake.py episodes/epNN-slug`.
+- The camera push enlarges near layers most, so anything close to the frame edge in the foreground slides out. Keep it well inside.
+- The characters don't exist yet. Use `<Worker x y h c={CYAN} />` from `engine/lib` as a stand-in, with `c` as their accent colour, and say it's a stand-in. Don't use a past episode's character. Don't pay for generated images here unless they agree to the cost.
+- Use only figures you have checked against a source; something the person told you isn't checked yet. Otherwise show a plain "$?" and say the number comes with the script. If frame 5 would then be weak, use the closing image instead.
 - Look at all five yourself and fix what's wrong before showing them.
 
 Show all five, one line each on what it is, and ask what to change. Rework them until they approve, and record what they liked in `brief.md`. These frames set the look for the rest of the video.
