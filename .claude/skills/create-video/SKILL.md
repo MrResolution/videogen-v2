@@ -17,7 +17,7 @@ If they already gave a title or idea, use it. If not, ask for one, and offer to 
 
 | # | Question | Your suggestions |
 |---|---|---|
-| 1 | **Animation style:** which look do you want? | House style first, marked recommended and ready, then the three experimental styles that suit this topic best, each marked experimental. Name the other two in the question |
+| 1 | **Animation style:** which look do you want? | House style first, marked recommended and ready. House style in colour second, marked new. Then the two experimental styles that suit this topic best, each marked experimental. Name the other three in the question |
 | 2 | **Angle:** what's the surprising idea? | Three different angles on this title, each one sentence a teenager could repeat |
 | 3 | **Main character:** whose story is it? | Three people with a name, age, job and Canadian town, each fitting the topic. Not a past character |
 | 4 | **Takeaway:** what should viewers do afterwards? | Three specific actions they could take this week |
@@ -46,7 +46,7 @@ If `node_modules/` or `.venv/` is missing, run `bash setup.sh` first. Then run `
 
 How to make them:
 - Replace the example shots in the new episode's `story.tsx` with five shots of 4 seconds each, empty `LEAKS`, and set `end` to 20 in `episode.json`. Leave `mix.py` for later.
-- Render one full-size still from each: `SCALE=1 npm run stills -- episodes/epNN-slug /tmp/epNN-frames 2.5 6.5 10.5 14.5 18.5`. To see them together: `python3 engine/contact_sheet.py /tmp/epNN-frames /tmp/epNN-sheet 3 2`. For an experimental style, read `styles/README.md` first and match its test frame.
+- Render one full-size still from each: `SCALE=1 npm run stills -- episodes/epNN-slug /tmp/epNN-frames 2.5 6.5 10.5 14.5 18.5`. To see them together: `python3 engine/contact_sheet.py /tmp/epNN-frames /tmp/epNN-sheet 3 2`. For the house style in colour, set `"look": "colour"` in `episode.json` before baking. For an experimental style, read `styles/README.md` first and match its test frame.
 - Build at least one new place for this story in `sets.py`. Add its name to `bake` in `episode.json`: under `dark` if it's lit at night, and its near layer under `blur`. Then run `SAMPLES=8 PCT=50 engine/render_sets.sh episodes/epNN-slug <place>` and `python3 engine/bake.py episodes/epNN-slug`.
 - The camera push enlarges near layers most, so anything close to the frame edge in the foreground slides out. Keep it well inside.
 - The characters don't exist yet. Use `<Worker x y h c={CYAN} />` from `engine/lib` as a stand-in, with `c` as their accent colour, and say it's a stand-in. Don't use a past episode's character. Don't pay for generated images here unless they agree to the cost.

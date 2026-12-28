@@ -3,5 +3,6 @@
   "slug": "demo",
   "end": 16,
   "speed": 1,
+  "look": "mono",
   "bake": { "dark": ["street"], "blur": { "street_fg": 4.5, "street_bg": 2 }, "keepColour": {} }
 }

@@ -45,9 +45,9 @@ export const Leak = ({ at, d = 0.95 }: { at: number; d?: number }) => { const t 
 
 /** The table top seen from above, under one lamp. */
 export const Desk = ({ a, b, light = 1, x = 50, y = 42, push = 0.05, children }: { a: number; b: number; light?: number; x?: number; y?: number; push?: number; children?: React.ReactNode }) => {
-  const t = useT();
-  return <AbsoluteFill style={{ background: "#55524d", overflow: "hidden" }}><AbsoluteFill style={{ transform: `scale(${iv(t, a, b, 1.02, 1.02 + push, lin)})` }}>
-    <svg width={W} height={H} style={{ position: "absolute" }}>{Array.from({ length: 5 }, (_, i) => <rect key={i} x={-10} y={i * 218 - 10} width={W + 20} height={216} fill={["#5e5b55", "#57544f", "#625f59", "#55524c", "#5c5953"][i]} />)}{Array.from({ length: 70 }, (_, i) => { const yy = rand(i * 3.1) * H, xx = rand(i * 7.7) * W; return <path key={i} d={`M${xx} ${yy} q${120 + 200 * rand(i)} ${(rand(i * 5) - 0.5) * 16} ${280 + 420 * rand(i * 2)} 0`} fill="none" stroke="#3d3b37" strokeWidth={1 + 2 * rand(i * 9)} opacity={0.35} />; })}{[1, 2, 3, 4].map((i) => <rect key={i} x={0} y={i * 218 - 13} width={W} height={5} fill="#2e2c29" />)}</svg>
+  const t = useT(), warm = cfg().look === "colour", wood = warm ? ["#7a5338", "#714b32", "#80583c", "#6d4830", "#774f35"] : ["#5e5b55", "#57544f", "#625f59", "#55524c", "#5c5953"];
+  return <AbsoluteFill style={{ background: warm ? "#6d4830" : "#55524d", overflow: "hidden" }}><AbsoluteFill style={{ transform: `scale(${iv(t, a, b, 1.02, 1.02 + push, lin)})` }}>
+    <svg width={W} height={H} style={{ position: "absolute" }}>{Array.from({ length: 5 }, (_, i) => <rect key={i} x={-10} y={i * 218 - 10} width={W + 20} height={216} fill={wood[i]} />)}{Array.from({ length: 70 }, (_, i) => { const yy = rand(i * 3.1) * H, xx = rand(i * 7.7) * W; return <path key={i} d={`M${xx} ${yy} q${120 + 200 * rand(i)} ${(rand(i * 5) - 0.5) * 16} ${280 + 420 * rand(i * 2)} 0`} fill="none" stroke={warm ? "#4a2f1e" : "#3d3b37"} strokeWidth={1 + 2 * rand(i * 9)} opacity={0.35} />; })}{[1, 2, 3, 4].map((i) => <rect key={i} x={0} y={i * 218 - 13} width={W} height={5} fill={warm ? "#3a2416" : "#2e2c29"} />)}</svg>
     {children}</AbsoluteFill>
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 58% 74% at ${x}% ${y}%, rgba(255,238,205,${0.2 * light}) 0%, rgba(0,0,0,0) 38%, rgba(8,8,12,${0.4 + 0.42 * light}) 100%)` }} /><Finish o={0.45} v={0.3} /></AbsoluteFill>;
 };

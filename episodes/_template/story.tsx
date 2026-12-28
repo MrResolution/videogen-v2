@@ -11,7 +11,7 @@ import street from "../../public/template/bw/street_points.json";
 const Place = () => {
   const t = useT(), [x, y, w, h] = street.window, feet = street.stand.person.feet, head = street.stand.person.head, tall = (feet[1] - head[1]) * H;
   return <AbsoluteFill><Cam z={iv(t, 0, 4, 0.02, 0.14, lin)} x={iv(t, 0, 4, -30, 30, lin)}>
-    <Sky a="#14161c" b="#6d727c" /><Snow n={90} seed={2} size={[2, 5]} v={60} wind={12} o={0.5} />
+    <Sky time="night" /><Snow n={90} seed={2} size={[2, 5]} v={60} wind={12} o={0.5} />
     <Depth d={0.5} src="street_bg" />
     <Depth d={1} src="street_mid"><div style={{ position: "absolute", left: x * W, top: y * H, width: w * W, height: h * H, background: "#ffd991", mixBlendMode: "screen", opacity: 0.75 * iv(t, 1, 1.4), boxShadow: "0 0 70px 30px rgba(255,207,125,.45)" }} />
       <Pup n="nadia_smile" x={feet[0] * W} y={feet[1] * H} h={tall} at={0.6} seed={2} /></Depth>
@@ -26,7 +26,7 @@ const Fact = () => { const t = useT(); return <Stage a={7} b={10.5} ground={900}
   {[1, 2, 3, 4, 5].map((n) => { const h = 90 * n * iv(t, 7.4 + n * 0.12, 7.9 + n * 0.12); return <div key={n} style={{ position: "absolute", left: 420 + n * 130, top: 900 - h, width: 100, height: h, background: n === 5 ? CORAL : CYAN, outline: "6px solid #161616" }} />; })}
   <Item x={960} y={250} at={8.6} from="slap"><Strip text={money(iv(t, 8.6, 9.4, 0, 33000), 100)} size={170} bg={CYAN} /></Item><Item x={1500} y={620} at={9.2}><Check u={iv(t, 9.3, 9.7)} /></Item></Stage>; };
 // 4. A memory: warm print, white border, a light leak in and out (see LEAKS)
-const Past = () => { const t = useT(); return <Memory><Cam z={iv(t, 10.5, 12.5, 0.1, 0.2, lin)}><AbsoluteFill style={{ background: "linear-gradient(180deg,#b9bfc8,#e6e8ea 70%)" }} /><Depth d={0.5} src="street_bg" /><Depth d={1} src="street_mid" /></Cam></Memory>; };
+const Past = () => { const t = useT(); return <Memory><Cam z={iv(t, 10.5, 12.5, 0.1, 0.2, lin)}><Sky /><Depth d={0.5} src="street_bg" /><Depth d={1} src="street_mid" /></Cam></Memory>; };
 // 5. The close: navy, the brand pop-up
 const Close = () => { const t = useT(); return <AbsoluteFill style={{ background: NAVY }}><Item x={960} y={290} at={12.6} idle={0}><Logo /></Item><Item x={960} y={570} at={12.9}><Strip text="finel.ai" size={120} bg={CARD} /></Item><SubscribePopup t={t} at={12.8} click={14.2} bell={15.0} off={1e6} /></AbsoluteFill>; };
 

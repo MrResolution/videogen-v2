@@ -22,7 +22,7 @@ npm run render -- episodes/_template
 
 ![The styles to choose from](styles/styles.jpg)
 
-The house style is ready to use. The others are experimental: Claude makes sample frames for you to approve first.
+The house style is ready to use, in black and white or in colour. The others are experimental: Claude makes sample frames for you to approve first.
 
 **By hand:** `npm run new -- ep03 the-slug`, then follow [docs/PIPELINE.md](docs/PIPELINE.md).
 

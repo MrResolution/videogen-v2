@@ -2,6 +2,8 @@
 
 Both finished episodes use this look. The engine (`engine/`) already applies it, so build with its components and you get it for free. Frames from the finished videos are in `docs/reference-frames/`: **look at them before you make anything.**
 
+This guide also covers the **house style in colour**, where only the 3D places change: see `styles/README.md`.
+
 **In one sentence:** a black-and-white newsprint collage, where story places are real 3D sets drained of colour, people are paper cut-outs with one accent colour, and facts are flat paper.
 
 ## The five kinds of shot

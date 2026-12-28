@@ -38,7 +38,9 @@ export const Depth = ({ d, src, opacity = 1, blur = 0, children }: { d: number; 
     </AbsoluteFill>
   );
 };
-export const Sky = ({ a = "#1b1d22", b = "#a3a6ab" }) => <AbsoluteFill style={{ background: `linear-gradient(180deg, ${a} 0%, ${b} 70%)` }} />;
+/** Leave a and b out: the look and the time of day choose them. */
+export const Sky = ({ time = "day", a, b }: { time?: "day" | "night"; a?: string; b?: string }) => { const [x, y] = SKIES[cfg().look === "colour" ? "colour" : "mono"][time]; return <AbsoluteFill style={{ background: `linear-gradient(180deg, ${a ?? x} 0%, ${b ?? y} 70%)` }} />; };
+const SKIES = { mono: { day: ["#b9bfc8", "#e6e8ea"], night: ["#14161c", "#6d727c"] }, colour: { day: ["#7fb2d9", "#dcebf3"], night: ["#0d1730", "#4a6394"] } } as const;
 export const Haze = ({ y = 58, o = 0.25 }) => <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(225,225,225,0) ${y - 18}%, rgba(225,225,225,${o}) ${y}%, rgba(225,225,225,0) ${y + 15}%)` }} />;
 export const Snow = ({ n, seed, size, v, blur = 0, o = 0.7, wind = 0 }: { n: number; seed: number; size: [number, number]; v: number; blur?: number; o?: number; wind?: number }) => {
   const t = useT();
