@@ -1,10 +1,10 @@
 # Finel video studio
 
-**If a message is a title, a topic or an idea for a video, even with no other words, load the `create-video` skill first.** Not a script skill, not a general explainer skill. Never write a script before its five questions are answered and its five reference frames are approved.
+**If a message is a title, a topic or an idea for a video, even with no other words, load the `create-video` skill first.** Not a script skill, not a general explainer skill. **Research comes first, always:** never offer a title, angle or question from memory. If there's no title, research what's current before suggesting any. Never write a script before its five questions are answered and its five reference frames are approved.
 
 Code-made finance story videos: Remotion for the picture, Blender for 3D sets, Python for the sound.
 
-- **A new video starts with the `create-video` skill:** title, a short look at what viewers watch and ask, five follow-up questions with suggestions, five reference frames (always, even if nobody asks), then the script and the build. Don't skip stages.
+- **A new video starts with the `create-video` skill:** research (on their title, or on what's current if they have none), title, five follow-up questions with suggestions, five reference frames (always, even if nobody asks), then the script and the build. Don't skip stages.
 - **The style** is chosen there and saved in the episode's `brief.md`. The default is the house style: read `docs/STYLE_GUIDE.md` and look at `docs/reference-frames/sheet.jpg` before any visual work. The house style in colour is one setting (`"look": "colour"`). These are the only two styles: don't offer others.
 - **The steps and commands** are in `docs/PIPELINE.md`. Run everything from the repository root, with `.venv` active.
 - **This repository is for one company, Finel AI.** Videos use only that name, never a legal or parent company name, and only as the channel's name. **Videos end as a creator, not a company:** no pitch, services, website or call to book. Episodes 1 and 2 predate this, so don't copy their endings. Its facts come only from `brand/channel-bible.md`: never invent one. Its logos, backgrounds and outro are listed in `brand/ASSETS.md`: use those, never redraw or generate a logo.

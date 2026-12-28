@@ -1,6 +1,6 @@
 # Research: what viewers care about
 
-Every new video starts with a short look at what people already watch, ask and get wrong about the topic. It takes a couple of minutes and shapes the angle, the hook and the script.
+Every new video starts with research, before Claude suggests anything. With a title, it looks at what people already watch, ask and get wrong about that topic. Without one, it looks at what Canadians care about right now and suggests three titles from that. It takes a couple of minutes and shapes the angle, the hook and the script.
 
 | Source | What it gives | Setup |
 |---|---|---|

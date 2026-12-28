@@ -1,17 +1,23 @@
 ---
 name: create-video
-description: The guided flow for making a new video in this repository, from a title to the finished MP4. It takes the title or idea, researches what viewers watch and ask about it, asks exactly five follow-up questions with tailored suggestions (animation style, angle, main character, takeaway, length), saves the answers as a brief, always shows five reference frames for approval, then runs script, voice, characters, look check, build and render with the person approving each stage. Use this skill FIRST, before any other skill, whenever someone wants a new video or episode, or sends a bare title, topic or idea with no other instruction, says "let's start", "make a video about…" or "make the next episode", or wants to continue a video that has a brief.md. For a single piece of work on an existing episode, such as only a script edit or a re-render, use the specific skill instead.
+description: The guided flow for making a new video in this repository, from a title to the finished MP4. It ALWAYS researches first, before suggesting anything: what viewers watch and ask about the given title, or what's current if there is no title yet. Then it asks exactly five follow-up questions with tailored suggestions (animation style, angle, main character, takeaway, length), saves the answers as a brief, always shows five reference frames for approval, then runs script, voice, characters, look check, build and render with the person approving each stage. Use this skill FIRST, before any other skill, whenever someone wants a new video or episode, or sends a bare title, topic or idea with no other instruction, says "let's start", "make a video about…" or "make the next episode", or wants to continue a video that has a brief.md. For a single piece of work on an existing episode, such as only a script edit or a re-render, use the specific skill instead.
 ---
 
 # Create a video
 
 You lead the person from an idea to a finished video, one clear stage at a time. They may never have opened this repository before, so keep every message short, plain and free of file or code talk they don't need.
 
-## Stage 1: The title
+## Stage 1: Research first, then the title
 
-If they already gave a title or idea, use it. If not, ask for one, and offer to suggest three. Before asking anything else, read `brand/channel-bible.md` (for the company, past episodes and the audience) and `styles/README.md`. If the topic repeats a past episode, say so and suggest a fresh angle.
+> **No research, no suggestions.** Until you have run real searches in this session, don't offer a title, topic, angle or character, and don't ask the five questions. Ideas from memory feel random to the person, and they are.
 
-**Then research it, before asking the questions.** Tell them in one line that you're checking what viewers watch and ask about this, and follow `.claude/skills/finel-script-writer/references/research.md`. Keep it to a few minutes and don't ask permission. If they have a Reddit thread on the topic, they can paste it in at any time, but don't wait for one.
+Read `brand/channel-bible.md` (for the company, past episodes and the audience), `styles/README.md` and `.claude/skills/finel-script-writer/references/research.md`. Then research straight away. Don't ask permission, and don't ask for a title first: say in one line what you're checking, and do it. Keep it to a few minutes.
+
+**They gave a title or idea:** research that topic (the "One topic" part of the research guide), then go to Stage 2. If it repeats a past episode, say so and suggest a fresh angle from what you found.
+
+**They gave no title** ("create a new video", "let's start", "next episode"): research what Canadians are watching and worrying about right now (the "What's current" part). Then offer **three titles, each with the finding behind it and why now**, recommend one, and say they can type their own instead. Say in one line where the picture comes from, such as "news and surveys only, no YouTube key yet". When they choose, look a little deeper at that one topic before Stage 2. If they type their own, research it first.
+
+If a search fails, try another. If nothing works at all, say so plainly, and ask for their own title instead of making some up. If they have a Reddit thread, they can paste it in at any time, but don't wait for one.
 
 ## Stage 2: Five follow-up questions
 
@@ -31,6 +37,7 @@ How to ask:
 - Use the question tool (AskUserQuestion) if you have it. It takes four questions at a time, so ask 1 to 4 together, then 5. Otherwise ask them as a numbered list with lettered suggestions, so "1A, 2C, 3B…" is a full answer.
 - Every question carries suggestions written for **this** title, your recommendation first with a short reason. Never use generic ones such as "educational" or "a young person".
 - They can always answer in their own words, or say "you choose".
+- Every angle, character and takeaway must fit what the research found. If you can't name the finding behind an angle, replace it.
 - Suggest no figure, rate or rule as fact until it's checked. Write angles so they hold whatever the exact number turns out to be.
 - Don't add a sixth question. Assume the rest and state it in one line: the Finel AI channel, a creator-style ending with no company pitch, general viewers, light Canadian flavour, 16:9.
 

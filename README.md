@@ -18,7 +18,7 @@ npm run render -- episodes/_template
 
 ## Make a new video
 
-**With Claude Code:** open this folder as the project and give it a title, for example *"Make a video: Why your RRSP refund isn't free money."* Claude checks what viewers already watch and ask about it, asks five follow-up questions with suggestions (style, angle, character, takeaway, length), shows you five reference frames of your video, writes the script, and builds the video once you approve each step.
+**With Claude Code:** open this folder as the project and give it a title, for example *"Make a video: Why your RRSP refund isn't free money."* Claude checks what viewers already watch and ask about it (or, if you just say *"create a new video"*, finds what's current and suggests three researched titles), asks five follow-up questions with suggestions (style, angle, character, takeaway, length), shows you five reference frames of your video, writes the script, and builds the video once you approve each step.
 
 ![The styles to choose from](styles/styles.jpg)
 
