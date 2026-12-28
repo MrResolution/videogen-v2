@@ -6,7 +6,7 @@ The shared source of truth for every skill in this content pipeline: the writer 
 
 ## The company
 
-- **Name:** Finel AI. In narration, write it as "Finel A.I." so the voice reads the letters.
+- **Name:** Finel AI, and only that. The channel owner decided on 2026-12-28 that videos use no other company name: no legal name, no "Inc.", no "DBA", no parent company. This covers narration, screen text, disclaimers, titles and descriptions. In narration, write it as "Finel A.I." so the voice reads the letters.
 - **What it does:** bookkeeping, taxes, mortgages and financial planning for Ontario businesses.
 - **Website:** finel.ai. In narration, write "finel dot A.I."
 - **Call to action already in use:** "Book a consultation at finel.ai."
@@ -18,7 +18,8 @@ These may have changed. Check finel.ai before an episode relies on one.
 - **Tagline:** "Reimagining Finance with AI."
 - **Service lines:** Tax (personal, corporate, self-employed, bookkeeping), Mortgage, Finel Wealth, Finel Money. Also payroll, business registration and financial consulting.
 - **Who it serves:** individuals and businesses in Ontario.
-- **Company line in the site footer:** "Finel AI (DBA of ManDarshan Consulting Inc)", Carp, Ontario. The disclaimer below names "Finel AI Financial Services Inc." instead. **Ask the owner which legal name is right before using either in a video.**
+- **Legal names:** the site also carries longer legal names. They never appear in a video (see Name above).
+- **One case to stop and ask:** an episode about mortgages. Ontario's regulator (FSRA) may require a licensed brokerage name and licence number in public material; see the open item in `episodes/ep02-the-letter/script.md`. Don't add a name and don't drop the question: ask the owner before publishing.
 - **The site says Finel AI is not** a licensed CPA firm, a law firm or a registered investment adviser. Never call it one.
 - **Never promise** refund amounts, tax outcomes or CRA approval. The site's tax disclaimer rules this out.
 - **Finel AI Books** is the company's bookkeeping software. Its features are in `brand/reference/finel-ai-books-features.md`.
