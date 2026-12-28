@@ -18,11 +18,13 @@ npm run render -- episodes/_template
 
 ## Make a new video
 
-**With Claude Code:** open this folder as the project and give it a title, for example *"Make a video: Why your RRSP refund isn't free money."* Claude asks five follow-up questions with suggestions (style, angle, character, takeaway, length), shows you five reference frames of your video, writes the script, and builds the video once you approve each step.
+**With Claude Code:** open this folder as the project and give it a title, for example *"Make a video: Why your RRSP refund isn't free money."* Claude checks what viewers already watch and ask about it, asks five follow-up questions with suggestions (style, angle, character, takeaway, length), shows you five reference frames of your video, writes the script, and builds the video once you approve each step.
 
 ![The styles to choose from](styles/styles.jpg)
 
 There are two styles: the house style in black and white, and the same style in colour.
+
+For the best research, add a free YouTube key once: [docs/RESEARCH.md](docs/RESEARCH.md). It works without one too.
 
 **By hand:** `npm run new -- ep03 the-slug`, then follow [docs/PIPELINE.md](docs/PIPELINE.md).
 

@@ -11,3 +11,7 @@ public/*/raw/
 public/ep01/full/*.png
 public/*/audio/*.wav
 episodes/*/characters/preview.png
+
+# raw YouTube results: may not be kept or shared (docs/RESEARCH.md)
+.research/
+!.env.example

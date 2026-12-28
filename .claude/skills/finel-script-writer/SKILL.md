@@ -15,6 +15,8 @@ A viewer should finish an episode able to retell the story to a friend *and* do 
 
 If the episode has a `brief.md`, the viewer promise, angle, character, takeaway and length are already chosen: follow it and skip step 1.
 
+**Know the audience before you write.** Read the episode's `research.md`. If there isn't one, do the research first, following `references/research.md`: engagement comes from answering what people really ask, not from what we assume they ask.
+
 Before writing, read `brand/channel-bible.md` at the project root. It holds the company facts, the brand colours and the list of past episodes. Don't repeat a past episode's concept, characters or central metaphor.
 
 For a worked example of what good looks like, read `references/ep01-breakdown.md`. It explains *why* the first episode works. Learn from the reasons rather than copying the twins or the snowball. For fresh angles, see `references/concept-bank.md`.
@@ -74,10 +76,12 @@ Use this structure for the default 6-minute episode. For other lengths, scale ea
 - Shut down the boring explanations ("No lucky stock. No secret trick.") so curiosity has nowhere to go but forward.
 - End by promising exactly what the viewer will walk away with, then cut to the title.
 - Stay under about 25 seconds (about 60 words).
+- Draft three hooks from different findings in `research.md`, and use the one most likely to stop a viewer who thinks they already know this topic. Tell the user which finding it came from.
 
 **How it works rules:**
 - Pick one analogy and carry it through the whole section. Switching metaphors makes viewers do extra work.
 - Show the mechanism with small numbers first (year 1, year 2), then jump to the big long-run figure.
+- Answer the top two or three questions from `research.md`, in viewers' own kind of words but never quoting them.
 - Answer the sceptic out loud ("Now, is 7% real?"), give the sourced answer and say plainly that it's an average or estimate, not a promise.
 
 **Playbook rules:**
@@ -189,6 +193,7 @@ Previews, reference frames and sound tests never need a voice: `mix.py` works wi
 ## Before you hand it over
 
 Run through this quickly:
+- [ ] The hook comes from a finding in `research.md`, and the script answers the top real questions
 - [ ] The hook states a paradox with real numbers in under 25 seconds
 - [ ] The winning character does exactly what the playbook recommends
 - [ ] The motif line appears at the start and at the end

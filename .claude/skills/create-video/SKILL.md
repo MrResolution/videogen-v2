@@ -1,6 +1,6 @@
 ---
 name: create-video
-description: The guided flow for making a new video in this repository, from a title to the finished MP4. It takes the title or idea, asks exactly five follow-up questions with tailored suggestions (animation style, angle, main character, takeaway, length), saves the answers as a brief, always shows five reference frames for approval, then runs script, voice, characters, look check, build and render with the person approving each stage. Use this skill FIRST, before any other skill, whenever someone wants a new video or episode, or sends a bare title, topic or idea with no other instruction, says "let's start", "make a video about…" or "make the next episode", or wants to continue a video that has a brief.md. For a single piece of work on an existing episode, such as only a script edit or a re-render, use the specific skill instead.
+description: The guided flow for making a new video in this repository, from a title to the finished MP4. It takes the title or idea, researches what viewers watch and ask about it, asks exactly five follow-up questions with tailored suggestions (animation style, angle, main character, takeaway, length), saves the answers as a brief, always shows five reference frames for approval, then runs script, voice, characters, look check, build and render with the person approving each stage. Use this skill FIRST, before any other skill, whenever someone wants a new video or episode, or sends a bare title, topic or idea with no other instruction, says "let's start", "make a video about…" or "make the next episode", or wants to continue a video that has a brief.md. For a single piece of work on an existing episode, such as only a script edit or a re-render, use the specific skill instead.
 ---
 
 # Create a video
@@ -11,14 +11,18 @@ You lead the person from an idea to a finished video, one clear stage at a time.
 
 If they already gave a title or idea, use it. If not, ask for one, and offer to suggest three. Before asking anything else, read `brand/channel-bible.md` (for the company, past episodes and the audience) and `styles/README.md`. If the topic repeats a past episode, say so and suggest a fresh angle.
 
+**Then research it, before asking the questions.** Tell them in one line that you're checking what viewers watch and ask about this, and follow `.claude/skills/finel-script-writer/references/research.md`. Keep it to a few minutes and don't ask permission. If they have a Reddit thread on the topic, they can paste it in at any time, but don't wait for one.
+
 ## Stage 2: Five follow-up questions
+
+Open with two or three short lines on what you found: what people ask most, what they get wrong, and the gap this video can fill. If YouTube wasn't available, say so in one line.
 
 **Show the picture `styles/styles.jpg` first,** with whatever tool can display an image to them (for example SendUserFile). If none can, give the path. Then ask **exactly five questions, all of them about this title.** Skip a question only if they have already answered it, and then say what you understood.
 
 | # | Question | Your suggestions |
 |---|---|---|
 | 1 | **Animation style:** which look do you want? | The two in `styles/README.md`: House style (black-and-white places, ready) and House style in colour (coloured places, new). Recommend the one that suits this topic and say why. Offer no others |
-| 2 | **Angle:** what's the surprising idea? | Three different angles on this title, each one sentence a teenager could repeat |
+| 2 | **Angle:** what's the surprising idea? | Three different angles on this title, each one sentence a teenager could repeat. At least two come from the research, with the finding behind them in a few words |
 | 3 | **Main character:** whose story is it? | Three people with a name, age, job and Canadian town, each fitting the topic. Not a past character |
 | 4 | **Takeaway:** what should viewers do afterwards? | Three specific actions they could take this week |
 | 5 | **Length:** how long should it be? | About 6 minutes (the channel's usual, recommended), about 3 minutes, about 60 seconds |
@@ -32,7 +36,7 @@ How to ask:
 
 ## Stage 3: The brief
 
-If `node_modules/` or `.venv/` is missing, run `bash setup.sh` first. Then run `npm run new -- epNN slug` with the next free number and a short name for the story, such as `the-refund`, and save `brief.md` in the new folder: title, style, angle, character, takeaway, length, assumptions, and a **Status** line with the current stage. Update Status after each stage, so another session can pick up where this one stopped. Tell them the plan in three or four lines and go straight on to the reference frames.
+If `node_modules/` or `.venv/` is missing, run `bash setup.sh` first. Then run `npm run new -- epNN slug` with the next free number and a short name for the story, such as `the-refund`. Save the research as `research.md` in the new folder, and save `brief.md` there too in the new folder: title, style, angle, character, takeaway, length, assumptions, and a **Status** line with the current stage. Update Status after each stage, so another session can pick up where this one stopped. Tell them the plan in three or four lines and go straight on to the reference frames.
 
 ## Stage 4: Five reference frames. *They approve them*
 
@@ -57,7 +61,7 @@ Show all five, one line each on what it is, and ask what to change. Rework them 
 
 ## Stage 5: Script. *They approve it*
 
-Follow the `finel-script-writer` skill, using the brief. Show the hook, the story in a few lines, the moves and the running time, and say where the full script is. Change it until they approve. **Nothing later starts before this yes**, because everything is timed to these words.
+Follow the `finel-script-writer` skill, using the brief and `research.md`. Show the hook and why it was chosen, the story in a few lines, the moves and the running time, and say where the full script is. Change it until they approve. **Nothing later starts before this yes**, because everything is timed to these words.
 
 ## Stage 6: Voice and characters. *They supply these*
 
