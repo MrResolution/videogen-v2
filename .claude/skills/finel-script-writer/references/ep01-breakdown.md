@@ -36,7 +36,7 @@ Four moves, ordered sensibly, each specific and each with a number:
 ### Close
 - A four-phrase recap: "Pay off the debt. Open the account. Automate it. Keep fees low."
 - The motif line again.
-- **The Finel plug ties into the metaphor:** "If you'd rather spend your evenings building snowballs than sorting receipts…" It's two sentences, only at the end, and uses only verified facts.
+- **The ending has changed since this episode.** Episodes now sign off as a creator, with no company plug (channel owner, 2026-12-28). What still holds is tying the last lines to the metaphor. For the record, the old plug was: "If you'd rather spend your evenings building snowballs than sorting receipts…" It's two sentences, only at the end, and uses only verified facts.
 - The subscribe ask restates the channel promise, and the comment question invites a personal story ("how old were you when you started your snowball?").
 
 ## The numbers discipline
@@ -52,4 +52,4 @@ Four moves, ordered sensibly, each specific and each with a number:
 - Small-numbers-then-big mechanism
 - Say the sceptic's question out loud
 - One recomputed "what if" comparison
-- A plug tied to the metaphor, only at the end
+- A creator's sign-off tied to the metaphor, with no company plug

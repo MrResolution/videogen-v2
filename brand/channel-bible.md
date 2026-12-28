@@ -8,8 +8,7 @@ The shared source of truth for every skill in this content pipeline: the writer 
 
 - **Name:** Finel AI, and only that. The channel owner decided on 2026-12-28 that videos use no other company name: no legal name, no "Inc.", no "DBA", no parent company. This covers narration, screen text, disclaimers, titles and descriptions. In narration, write it as "Finel A.I." so the voice reads the letters.
 - **What it does:** bookkeeping, taxes, mortgages and financial planning for Ontario businesses.
-- **Website:** finel.ai. In narration, write "finel dot A.I."
-- **Call to action already in use:** "Book a consultation at finel.ai."
+- **Website:** finel.ai. Not mentioned in videos.
 
 ### From the company website (saved pages from April 2026, `brand/reference/`)
 
@@ -19,7 +18,7 @@ These may have changed. Check finel.ai before an episode relies on one.
 - **Service lines:** Tax (personal, corporate, self-employed, bookkeeping), Mortgage, Finel Wealth, Finel Money. Also payroll, business registration and financial consulting.
 - **Who it serves:** individuals and businesses in Ontario.
 - **Legal names:** the site also carries longer legal names. They never appear in a video (see Name above).
-- **One case to stop and ask:** an episode about mortgages. Ontario's regulator (FSRA) may require a licensed brokerage name and licence number in public material; see the open item in `episodes/ep02-the-letter/script.md`. Don't add a name and don't drop the question: ask the owner before publishing.
+- **Licence and brokerage details** never go in a video (channel owner, 2026-12-28). Whether a mortgage episode has to show them under Ontario's rules is the owner's question to settle outside the video; the note is in `episodes/ep02-the-letter/script.md`.
 - **The site says Finel AI is not** a licensed CPA firm, a law firm or a registered investment adviser. Never call it one.
 - **Never promise** refund amounts, tax outcomes or CRA approval. The site's tax disclaimer rules this out.
 - **Finel AI Books** is the company's bookkeeping software. Its features are in `brand/reference/finel-ai-books-features.md`.
@@ -36,7 +35,7 @@ These may have changed. Check finel.ai before an episode relies on one.
 | Logo | `public/logo.png`, large: `public/brand/logo-1920.png`, in code: `<Logo />` | supplied brand file |
 | Everything else | see `brand/ASSETS.md` | |
 
-Pick other colours to suit each episode, but navy and cyan should stay recognisable on brand moments: the logo, the plug and the end card.
+Pick other colours to suit each episode, but navy and cyan should stay recognisable on brand moments: the pop-up and the end card.
 
 ## Visual rules for the videos
 
@@ -55,7 +54,7 @@ The channel owner set these on 2026-12-21:
 - **Format:** financial storytelling. Each episode takes one money idea, tells it as a memorable story, explains how it works and ends with real moves viewers can make.
 - **Default length:** about 6 minutes.
 - **Audience:** everyday viewers, with light Canadian flavour. Ontario settings and Canadian accounts like the TFSA, RRSP and FHSA appear as real tools, never as a costume.
-- **Brand plug:** only at the end, after the takeaway, then the subscribe ask.
+- **Ending (channel owner, 2026-12-28):** the video ends as a creator would end it, not as a company. No pitch, services, website or call to book, anywhere in the video. No business point of view at all, disclaimer included. "Finel AI" appears only as the channel's name: on the subscribe pop-up, and once in the sign-off ("Follow Finel A.I. for more money stories like this one"). Episodes 1 and 2 were finished before this and still have the old company ending: don't copy it.
 - **Subscribe pop-up (channel owner, 2026-12-23):** the narrator asks viewers to subscribe and press the bell once in the middle, at a natural break, and again at the end. The pop-up (logo, channel name, Subscribe, bell) rolls up on that line. It's reusable: `engine/SubscribePopup.tsx`, with its sound from `subscribe()` in `engine/audio/soundtrack.py`. The exact YouTube channel name still has to be confirmed; it shows "Finel AI" for now.
 - **Compliance:** general education, not personal financial advice. Every episode carries an end-card disclaimer.
 

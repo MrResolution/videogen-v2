@@ -1,6 +1,6 @@
 ---
 name: finel-script-writer
-description: Writes and edits the script for a Finel AI episode that already has a brief.md. A new title, topic or video idea goes to the create-video skill FIRST, never here. This skill turns the brief into a story, explains how it works, gives real Canadian-flavoured moves viewers can make, ends with a Finel plug and comes with voiceover-ready narration tagged for ElevenLabs. Use it when create-video reaches the script stage, or when the user asks to rewrite, tighten or fix an existing episode's script, hook, narration or title options. Also holds the rules for generating a voiceover with as few credits as possible.
+description: Writes and edits the script for a Finel AI episode that already has a brief.md. A new title, topic or video idea goes to the create-video skill FIRST, never here. This skill turns the brief into a story, explains how it works, gives real Canadian-flavoured moves viewers can make, signs off as a creator with no company pitch, and comes with voiceover-ready narration tagged for ElevenLabs. Use it when create-video reaches the script stage, or when the user asks to rewrite, tighten or fix an existing episode's script, hook, narration or title options. Also holds the rules for generating a voiceover with as few credits as possible.
 ---
 
 # Finel script writer
@@ -66,7 +66,7 @@ Use this structure for the default 6-minute episode. For other lengths, scale ea
 | **Story** | ~2:15 | Contrast pair, the character's moves, the twist reveal |
 | **How it works** | ~3:45 | The mechanism, one carried-through analogy, "is this real?" |
 | **Playbook** | ~5:20 | 3 to 5 concrete moves, each with a number |
-| **Close** | ~6:00 | Recap the moves, the motif line, the Finel plug, subscribe and a comment question |
+| **Close** | ~6:00 | Recap the moves, the motif line, then a creator's sign-off: a personal line, a comment question, subscribe, goodbye |
 
 **Hook rules:**
 - Open on the paradox in the first two sentences. No "welcome back", no channel intro, no "in this video".
@@ -88,9 +88,13 @@ Use this structure for the default 6-minute episode. For other lengths, scale ea
 
 **Close rules:**
 - Recap the moves in four short phrases, then end on the motif line.
-- Then the **Finel plug**, and only here. Never put it at the start or in the middle. Tie it to the episode's metaphor in 2 or 3 sentences, using only facts from the channel bible. The ep01 version: "If you'd rather spend your evenings building snowballs than sorting receipts…"
+- Then **sign off as a creator, not as a company.** No pitch, no list of services, no "brought to you by", no "book a consultation", no website, no "we" meaning a business. The narrator is one person who makes these videos and enjoyed telling this story. In 3 to 5 short sentences:
+  1. One honest, personal line that ties back to the story ("I think about Nadia's door frame every time a letter like that lands.").
+  2. A comment question that invites a personal answer ("how old were you when you started your snowball?").
+  3. The second subscribe ask, in the same voice, naming the channel ("Follow Finel A.I. for more money stories like this one, and hit the bell.").
+  4. A short goodbye ("See you in the next one.").
+- Don't invent a life for the narrator: no made-up job, family, debts or results. Reactions and opinions are fine.
 - The **first subscribe ask** sits in the middle of the episode, at a natural break: one short line asking viewers to subscribe and press the bell. The pop-up rolls up on it.
-- At the end, the second subscribe ask with the channel promise, and a comment question that invites a personal answer ("how old were you when you started your snowball?").
 
 ### 6. Do a writing-for-the-ear pass
 
@@ -120,7 +124,7 @@ This is general financial education, so:
 - Never promise returns. Label every rate as historical, an average, an estimate or an assumption.
 - State the assumptions on screen or in the narration.
 - Never name specific funds, tickers or providers as picks.
-- If Finel sells the service the episode is about, say so in the disclaimer.
+- **No business point of view anywhere,** in the narration, on screen or on the disclaimer card: not what Finel AI sells, no licence or brokerage details, no company description. The disclaimer is about the content only.
 - Put an end-card disclaimer in every episode (ep02 also speaks it), for example: *"General education, not personal financial advice. Returns are historical averages and are not guaranteed; investments can lose value. Talk to a licensed professional about your situation."* Add any check that applies to that episode, such as "check your TFSA room with the CRA".
 
 ## Deliverables
@@ -164,7 +168,7 @@ This holds the spoken lines only, word for word the same as the VO in `script.md
 - **Pauses:** `[short pause]` before a reveal, `[pause]` between beats and `[long pause]` between sections, so the editor has room to cut. Ellipses give a thoughtful hesitation, and an em dash gives a quick beat.
 - **Emphasis:** capitalise a single word, sparingly ("put in LESS").
 - **Numbers:** digits and $ are fine on v4. Spell out ones that read ambiguously.
-- **Brand:** always "Finel A.I." and "finel dot A.I."
+- **Channel name:** write "Finel A.I." so the voice reads the letters. Use it once, in the last subscribe ask. Never the website.
 
 ### Generating the audio: spend as few ElevenLabs credits as possible
 
@@ -191,7 +195,7 @@ Run through this quickly:
 - [ ] Every number came from a script, and the assumptions are stated
 - [ ] Every real-world fact has a dated source in the appendix
 - [ ] The playbook moves are specific, ordered, Canadian where it fits, and name no products
-- [ ] The Finel plug appears only at the end, tied to the metaphor, then subscribe and a comment question; the first subscribe ask is mid-episode
+- [ ] The ending is a creator's sign-off with no company pitch, service or website anywhere in the narration; the first subscribe ask is mid-episode
 - [ ] There are 2 to 4 Canadian touches and no stereotype pileup
 - [ ] The disclaimer is on the end card
 - [ ] The spoken word count fits the target runtime, and you've reported it

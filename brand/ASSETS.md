@@ -1,12 +1,14 @@
 # Finel AI company assets
 
+Episodes end as a creator, not a company, so these are for the pop-up, thumbnails and channel art, not for a pitch at the end of a video.
+
 Use these files as they are. Never redraw, recolour, stretch or generate the logo.
 
 ## For use in videos (`public/brand/`, read with `staticFile("brand/…")`)
 
 | File | What it is | Use it for | Watch out |
 |---|---|---|---|
-| `logo-1920.png` | Logo on its white rounded tile, 1920 px | Plug, end card, thumbnails. In code: `<Logo />` | |
+| `logo-1920.png` | Logo on its white rounded tile, 1920 px | Thumbnails and channel art. In code: `<Logo />` | |
 | `../logo.png` | The same logo at 240 px | The subscribe pop-up | Too small for full screen |
 | `outro-vertical.mp4` | Animated logo outro, 1080 x 1920, 3.9 s, with sound | The end of a vertical Short | Not for 16:9 |
 | `logo-wave-motion.mp4` | Logo with a flowing wave, 1280 x 720, 8 s | Reference for logo motion | "Veo" watermark and black bars: don't put it in a finished video |

@@ -28,7 +28,7 @@ How to ask:
 - Every question carries suggestions written for **this** title, your recommendation first with a short reason. Never use generic ones such as "educational" or "a young person".
 - They can always answer in their own words, or say "you choose".
 - Suggest no figure, rate or rule as fact until it's checked. Write angles so they hold whatever the exact number turns out to be.
-- Don't add a sixth question. Assume the rest and state it in one line: Finel branding, general viewers, light Canadian flavour, 16:9.
+- Don't add a sixth question. Assume the rest and state it in one line: the Finel AI channel, a creator-style ending with no company pitch, general viewers, light Canadian flavour, 16:9.
 
 ## Stage 3: The brief
 

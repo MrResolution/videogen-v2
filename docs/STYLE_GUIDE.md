@@ -14,7 +14,7 @@ This guide also covers the **house style in colour**, where only the 3D places c
 | **Desk** | `Desk` + `Letter`, `Pen` | A document from above under one lamp |
 | **Paper** | `Stage` + `Item`, `Strip`, icons | How it works, numbers, the moves |
 | **Memory** | `Memory` + a time in `LEAKS` | Flashbacks: warm old print, white torn border, light leak in and out |
-| **Brand** | navy background, `SubscribePopup` | The plug, the subscribe ask and the disclaimer |
+| **Close** | navy background, the main character, `Bubble`, `SubscribePopup` | The creator's sign-off, the subscribe ask and the disclaimer. No company pitch |
 
 `episodes/_template/story.tsx` has one working example of each.
 
@@ -28,7 +28,7 @@ This guide also covers the **house style in colour**, where only the 3D places c
 | `INK` | `#161616` | Outlines and text |
 | `CARD` | `#fbfaf6` | Cut paper |
 | `PAPER` | `#e9e2d3` | The explainer background |
-| `NAVY` | `#1E2A38` | Brand moments only |
+| `NAVY` | `#1E2A38` | The close and the pop-up only |
 
 Everything else is black, white and grey. One accent colour per person. Warm light (`#ffd991`) appears only in windows and lamps. One prop per episode may keep its colour if the story turns on it (ep02's tomatoes): `keepColour` in `episode.json`.
 
@@ -63,4 +63,4 @@ Black-and-white photographic cut-outs with halftone texture and a thick white pa
 
 ## Story shape
 
-Paradox hook with real numbers (about 25 s), title, one character's story, how it works, four numbered moves, motif line, Finel plug, subscribe, disclaimer. The subscribe pop-up appears once mid-episode and once at the end. Details are in the `finel-script-writer` skill.
+Paradox hook with real numbers (about 25 s), title, one character's story, how it works, four numbered moves, motif line, a creator's sign-off (no company pitch), subscribe, disclaimer. The subscribe pop-up appears once mid-episode and once at the end. Details are in the `finel-script-writer` skill.

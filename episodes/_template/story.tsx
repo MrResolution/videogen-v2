@@ -1,8 +1,8 @@
 // Example shots, one per building block. Replace them. Every time is a story second, straight off words.json.
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { Cam, CARD, CORAL, CYAN, Depth, Finish, Item, iv, lin, money, NAVY, Sky, Snow, Stage, Strip, useT, W, H } from "../../engine/lib";
-import { Check, Desk, Letter, Logo, Memory, Pen, Pup } from "../../engine/props";
+import { Cam, CORAL, CYAN, Depth, Finish, Item, iv, lin, money, NAVY, Sky, Snow, Stage, Strip, useT, W, H } from "../../engine/lib";
+import { Bubble, Check, Desk, Letter, Memory, Pen, Pup } from "../../engine/props";
 import { SubscribePopup } from "../../engine/SubscribePopup";
 import type { ShotRow } from "../../engine/episode";
 import street from "../../public/template/bw/street_points.json";
@@ -27,8 +27,8 @@ const Fact = () => { const t = useT(); return <Stage a={7} b={10.5} ground={900}
   <Item x={960} y={250} at={8.6} from="slap"><Strip text={money(iv(t, 8.6, 9.4, 0, 33000), 100)} size={170} bg={CYAN} /></Item><Item x={1500} y={620} at={9.2}><Check u={iv(t, 9.3, 9.7)} /></Item></Stage>; };
 // 4. A memory: warm print, white border, a light leak in and out (see LEAKS)
 const Past = () => { const t = useT(); return <Memory><Cam z={iv(t, 10.5, 12.5, 0.1, 0.2, lin)}><Sky /><Depth d={0.5} src="street_bg" /><Depth d={1} src="street_mid" /></Cam></Memory>; };
-// 5. The close: navy, the brand pop-up
-const Close = () => { const t = useT(); return <AbsoluteFill style={{ background: NAVY }}><Item x={960} y={290} at={12.6} idle={0}><Logo /></Item><Item x={960} y={570} at={12.9}><Strip text="finel.ai" size={120} bg={CARD} /></Item><SubscribePopup t={t} at={12.8} click={14.2} bell={15.0} off={1e6} /></AbsoluteFill>; };
+// 5. The close: a creator's sign-off. The character, a comment question, the subscribe pop-up. No company pitch
+const Close = () => { const t = useT(); return <AbsoluteFill style={{ background: NAVY }}><Pup n="nadia_smile" x={720} y={800} h={680} at={12.6} seed={5} /><Item x={1230} y={300} at={13.0}><Bubble w={440} h={200}><div style={{ position: "absolute", transform: "translate(-50%,-50%)", fontFamily: "Inter", fontWeight: 800, fontSize: 104, letterSpacing: "-0.035em" }}>You?</div></Bubble></Item><SubscribePopup t={t} at={12.8} click={14.2} bell={15.0} off={1e6} /></AbsoluteFill>; };
 
 export const SHOTS: ShotRow[] = [[0, "cut", Place], [4, "cut", Paper], [7, "wipe", Fact], [10.5, "cut", Past], [12.5, "fade", Close]];
 export const LEAKS = [10.5];

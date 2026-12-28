@@ -24,7 +24,7 @@ Import from `../../engine/lib`, `../../engine/props` and `../../engine/Subscribe
 - `<Stage a b ground tone>`: the background, from second `a` to `b`. `ground` draws the torn floor at that height.
 - `<Item x y at off from r s>`: wraps any prop, entering at `at` and leaving at `off`. Use `from="slap"` for numbers.
 - `<Strip text size bg c tilt>`: the only way to put words on screen.
-- Props in `lib`: `Coin`, `Calendar`, `Tile`, `Envelope`, `Cup`, `Sandwich`, `Bag`, `Stroller`, `HouseIcon`, `Blocks`, `Card`, `Clock`, `Cross`, `Stack`, `Sheets`, `Worker`, `Ball`, `Globe`. In `props`: `Letter`, `Pen`, `BankIcon`, `Jar`, `Bubble`, `Check`, `Marks`, and `Logo` for the plug and end card (other company files: `brand/ASSETS.md`).
+- Props in `lib`: `Coin`, `Calendar`, `Tile`, `Envelope`, `Cup`, `Sandwich`, `Bag`, `Stroller`, `HouseIcon`, `Blocks`, `Card`, `Clock`, `Cross`, `Stack`, `Sheets`, `Worker`, `Ball`, `Globe`. In `props`: `Letter`, `Pen`, `BankIcon`, `Jar`, `Bubble`, `Check`, `Marks`. `Logo` is for channel art and thumbnails, not for pitching the company in an episode.
 - New props: draw them in `<Svg>` around (0, 0) with the outline style `S` (ink, 7 px, round joins).
 
 ## Subscribe pop-up

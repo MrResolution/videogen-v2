@@ -23,7 +23,7 @@ For a longer worked example, read `episodes/ep02-the-letter/build/full/` (`story
 
 ## How to work
 
-1. **List the shots** with their voice lines, start times from `words.json`, and kind: place, desk, paper, memory or brand. Note which places and props return, and build those once.
+1. **List the shots** with their voice lines, start times from `words.json`, and kind: place, desk, paper, memory or close. Note which places and props return, and build those once.
 2. **Build places** in the episode's `sets.py` from `engine/blender/setkit.py`. Preview small, bake, and look at the image before the full render.
 3. **Write shots** in `story.tsx` with engine components. Put each number on the exact word. If a new component would help later episodes, add it to `engine/props.tsx`; otherwise keep it in the episode.
 4. **Check stills** at 2 or 3 moments per shot and **look at them**: feet on the ground, nothing cut off, numbers readable, one focal point.
