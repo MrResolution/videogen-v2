@@ -1,6 +1,6 @@
 // People and paper props shared by every episode: cut-out puppets, the memory look, the desk, letters, icons.
 import React from "react";
-import { AbsoluteFill, Img, OffthreadVideo, staticFile } from "remotion";
+import { AbsoluteFill, Img, staticFile } from "remotion";
 import { cfg } from "./config";
 import { back, CARD, CYAN, CORAL, Finish, H, INK, io, iv, lin, out, rand, Svg, twos, useT, W, YEL } from "./lib";
 const full = { position: "absolute", left: 0, top: 0, width: W, height: H } as const;
@@ -38,8 +38,6 @@ export const Memory = ({ cool = 0, children }: { cool?: number; children: React.
     <Finish o={0.55} v={0.34} />
   </AbsoluteFill>;
 };
-/** An approved ElevenLabs clip, full screen and silent, in the episode's look. Children (cut-out people, paper) sit on top. */
-export const Clip = ({ n, from = 0, x = 0, y = 0, scale = 1.03, children }: { n: string; from?: number; x?: number; y?: number; scale?: number; children?: React.ReactNode }) => <AbsoluteFill style={{ background: "#111", overflow: "hidden" }}><AbsoluteFill style={{ transform: `translate(${x}px,${y}px) scale(${scale})`, filter: cfg().look === "colour" ? "saturate(.88) contrast(1.05)" : "grayscale(1) contrast(1.14) brightness(1.03)" }}><OffthreadVideo muted src={staticFile(`${cfg().id}/clips/${n}.mp4`)} trimBefore={Math.round(from * 30)} style={{ width: W, height: H, objectFit: "cover" }} /></AbsoluteFill>{children}<Finish o={0.4} v={0.3} /></AbsoluteFill>;
 /** The Finel AI logo with its name, centred on its position. For thumbnails and channel art. */
 export const Logo = ({ s = 260, name = true, c = CARD }: { s?: number; name?: boolean; c?: string }) => <div style={{ position: "absolute", transform: "translate(-50%,-50%)", display: "flex", alignItems: "center", gap: s * 0.2 }}><Img src={staticFile("brand/logo-1920.png")} style={{ width: s, height: s }} />{name ? <div style={{ fontFamily: "Inter", fontWeight: 800, fontSize: s * 0.6, letterSpacing: "-0.04em", color: c, whiteSpace: "nowrap" }}>Finel AI</div> : null}</div>;
 /** Warm light leak that opens and closes a memory. */

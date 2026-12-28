@@ -35,5 +35,5 @@ For a longer worked example, read `episodes/ep02-the-letter/build/full/` (`story
 
 - Blender renders on the CPU by default. Only use a graphics card if the user says so.
 - Run long renders in the background.
-- Voices and AI images cost the user money. Generate a voice only by following "Generating the audio" in `finel-script-writer`. Pictures and video clips follow `.claude/skills/create-video/references/elevenlabs-media.md`. Animate in code first: it's free. Don't download from the user's accounts without asking.
+- Voices and AI images cost the user money. Generate a voice only by following "Generating the audio" in `finel-script-writer`. Character images follow `.claude/skills/create-video/references/character-images.md`. Never use a video model: animate everything in code. Don't download from the user's accounts without asking.
 - The finished episodes in `episodes/ep01-*` and `episodes/ep02-*` are references. Don't change them unless asked.

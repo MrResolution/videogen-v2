@@ -70,19 +70,19 @@ Show all five, one line each on what it is, and ask what to change. Rework them 
 
 Follow the `finel-script-writer` skill, using the brief and `research.md`. Show the hook and why it was chosen, the story in a few lines, the moves and the running time, and say where the full script is. Change it until they approve. **Nothing later starts before this yes**, because everything is timed to these words.
 
-## Stage 6: Voice, characters and clips. *They approve the cost, you make them*
+## Stage 6: Voice and characters. *They approve the cost, you make them*
 
-You make all three in ElevenLabs. Don't send the person away to fetch files.
+You make both in ElevenLabs. Don't send the person away to fetch files.
 
-1. **Prepare, for free.** Check the annotated narration (`engine/voice.py check`). Write the image prompts. Look for one or two moments where a real video clip would add something, or decide that none is needed. Price everything with free estimates.
-2. **Ask once,** in one short message: the voice, the character sheets and any clips you suggest, each with its credits, then the total and what's left. They can approve all or some.
-3. **Make exactly what they approved,** save it into the project, look at it and show it. The voice follows "Generating the audio" in the `finel-script-writer` skill. Pictures and clips follow `references/elevenlabs-media.md` in this skill. Read both before any ElevenLabs call.
+1. **Prepare, for free.** Check the annotated narration (`engine/voice.py check`). Write the image prompts. Price both with free estimates.
+2. **Ask once,** in one short message: the voice and the character sheets, each with its credits, then the total and what's left. They can approve all or some.
+3. **Make exactly what they approved,** save it into the project, look at it and show it. The voice follows "Generating the audio" in the `finel-script-writer` skill. Character images follow `references/character-images.md` in this skill. Read both before any ElevenLabs call.
 
-Nothing is made without that yes, and never variants. If ElevenLabs isn't connected, ask them to connect it, or to bring the files from somewhere else. While you wait, plan the shots with the `video-director` skill and start the 3D places.
+Nothing is made without that yes, and never variants. Never use a video model: every movement in the film is animated in code. If ElevenLabs isn't connected, ask them to connect it, or to bring the files from somewhere else. While you wait, plan the shots with the `video-director` skill and start the 3D places.
 
 ## Stage 7: Look check. *They approve it*
 
-Follow the `video-editor-3d` skill to time the words, cut the characters and rebuild the five reference frames with the real characters, full-quality places and final numbers, plus one frame from each approved clip. Look at the frames yourself and fix what's wrong, then show them. Build the rest only after they approve.
+Follow the `video-editor-3d` skill to time the words, cut the characters and rebuild the five reference frames with the real characters, full-quality places and final numbers. Look at the frames yourself and fix what's wrong, then show them. Build the rest only after they approve.
 
 ## Stage 8: Build and hand over
 
