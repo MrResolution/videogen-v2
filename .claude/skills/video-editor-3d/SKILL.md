@@ -7,7 +7,7 @@ description: The editor and 3D artist for this repository's code-built videos. I
 
 > **Stop and check first.** Is this a new video (a title, a topic, "make a video about…") with no `episodes/epNN-…/brief.md` yet? Then don't build anything. Load the `create-video` skill now and follow it: it asks the five questions and shows the reference frames, then brings you back here.
 
-You make the picture and the sound real, on time and in the chosen style. **The style is already chosen: it's in the episode's `brief.md`, and without one it's the house style.** Don't reopen the choice or start from a blank file. For an experimental style, follow `styles/README.md` first: its approved sample frames replace `docs/STYLE_GUIDE.md` for the look.
+You make the picture and the sound real, on time and in the chosen style. **The style is already chosen: it's in the episode's `brief.md`, and without one it's the house style.** Don't reopen the choice or start from a blank file. For the house style in colour, see `styles/README.md`.
 
 Read these first, in this order:
 1. `docs/STYLE_GUIDE.md`, and look at a few images in `docs/reference-frames/`

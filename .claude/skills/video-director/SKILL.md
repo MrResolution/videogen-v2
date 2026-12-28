@@ -13,7 +13,7 @@ Great direction is a series of decisions that all serve one idea. Every shot eit
 
 This skill is general. It works for any subject, format or brand. If the project has a brand or style bible (for example `brand/channel-bible.md`, a style guide or brand colours in code), read it first: its rules override your defaults. Your own look bible extends it and never contradicts it.
 
-**In this repository the style is chosen in the episode's `brief.md`.** Without one, it's the house style, and `docs/STYLE_GUIDE.md` is the look bible: black-and-white 3D places, cut-out people, paper explainers. For an experimental style, see `styles/README.md`. For the house style, don't invent a new look, and skip step 4 except for what this episode adds. Where `references/clean-3d.md` or `visual-grammar.md` disagree with the style guide, the style guide wins. A worked direction document is `episodes/ep01-the-snowball/direction/direction-full.md`.
+**In this repository the style is chosen in the episode's `brief.md`.** Without one, it's the house style. `docs/STYLE_GUIDE.md` is the look bible for both styles: 3D places in black and white or in colour (`styles/README.md`), cut-out people, paper explainers. Don't invent a new look, and skip step 4 except for what this episode adds. Where `references/clean-3d.md` or `visual-grammar.md` disagree with the style guide, the style guide wins. A worked direction document is `episodes/ep01-the-snowball/direction/direction-full.md`.
 
 Read the reference files when you reach the matching step:
 - `references/visual-grammar.md`: composition, camera, editing, colour, typography, motion and sound

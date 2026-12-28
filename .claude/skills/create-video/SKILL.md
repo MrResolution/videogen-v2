@@ -17,7 +17,7 @@ If they already gave a title or idea, use it. If not, ask for one, and offer to 
 
 | # | Question | Your suggestions |
 |---|---|---|
-| 1 | **Animation style:** which look do you want? | House style first, marked recommended and ready. House style in colour second, marked new. Then the two experimental styles that suit this topic best, each marked experimental. Name the other three in the question |
+| 1 | **Animation style:** which look do you want? | The two in `styles/README.md`: House style (black-and-white places, ready) and House style in colour (coloured places, new). Recommend the one that suits this topic and say why. Offer no others |
 | 2 | **Angle:** what's the surprising idea? | Three different angles on this title, each one sentence a teenager could repeat |
 | 3 | **Main character:** whose story is it? | Three people with a name, age, job and Canadian town, each fitting the topic. Not a past character |
 | 4 | **Takeaway:** what should viewers do afterwards? | Three specific actions they could take this week |
@@ -46,7 +46,7 @@ If `node_modules/` or `.venv/` is missing, run `bash setup.sh` first. Then run `
 
 How to make them:
 - Replace the example shots in the new episode's `story.tsx` with five shots of 4 seconds each, empty `LEAKS`, and set `end` to 20 in `episode.json`. Leave `mix.py` for later.
-- Render one full-size still from each: `SCALE=1 npm run stills -- episodes/epNN-slug /tmp/epNN-frames 2.5 6.5 10.5 14.5 18.5`. To see them together: `python3 engine/contact_sheet.py /tmp/epNN-frames /tmp/epNN-sheet 3 2`. For the house style in colour, set `"look": "colour"` in `episode.json` before baking. For an experimental style, read `styles/README.md` first and match its test frame.
+- Render one full-size still from each: `SCALE=1 npm run stills -- episodes/epNN-slug /tmp/epNN-frames 2.5 6.5 10.5 14.5 18.5`. To see them together: `python3 engine/contact_sheet.py /tmp/epNN-frames /tmp/epNN-sheet 3 2`. For the house style in colour, set `"look": "colour"` in `episode.json` before baking.
 - Build at least one new place for this story in `sets.py`. Add its name to `bake` in `episode.json`: under `dark` if it's lit at night, and its near layer under `blur`. Then run `SAMPLES=8 PCT=50 engine/render_sets.sh episodes/epNN-slug <place>` and `python3 engine/bake.py episodes/epNN-slug`.
 - The camera push enlarges near layers most, so anything close to the frame edge in the foreground slides out. Keep it well inside.
 - The characters don't exist yet. Use `<Worker x y h c={CYAN} />` from `engine/lib` as a stand-in, with `c` as their accent colour, and say it's a stand-in. Don't use a past episode's character. Don't pay for generated images here unless they agree to the cost.
@@ -63,7 +63,7 @@ Follow the `finel-script-writer` skill, using the brief. Show the hook, the stor
 
 Give them both jobs at once, so they can do them together:
 - **Voice:** the text of `narration-annotated.txt`, to record or to generate in ElevenLabs, saved as `public/epNN/audio/vo.mp3`.
-- **Characters:** ready-to-paste image prompts for this cast, modelled on `episodes/ep02-the-letter/characters/image-prompts.md`, saved in the episode's `characters/` folder. For another style, change the prompts to match it, or skip this if the style shows no people.
+- **Characters:** ready-to-paste image prompts for this cast, modelled on `episodes/ep02-the-letter/characters/image-prompts.md`, saved in the episode's `characters/` folder.
 
 **Protect their ElevenLabs credits.** Only generate the voice if they clearly say yes to it, after the script is final and with the cost in front of them. One voice, one take: never several voices of the same script. The full rules are under "Generating the audio" in the `finel-script-writer` skill; read them before any voice tool call. Paid character images follow the same rule: the cost first, then a yes. While you wait, plan the shots with the `video-director` skill and start the 3D places.
 
