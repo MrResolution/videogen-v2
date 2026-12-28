@@ -70,13 +70,13 @@ Show all five, one line each on what it is, and ask what to change. Rework them 
 
 Follow the `finel-script-writer` skill, using the brief and `research.md`. Show the hook and why it was chosen, the story in a few lines, the moves and the running time, and say where the full script is. Change it until they approve. **Nothing later starts before this yes**, because everything is timed to these words.
 
-## Stage 6: Voice and characters. *They supply these*
+## Stage 6: Voice and characters
 
-Give them both jobs at once, so they can do them together:
-- **Voice:** the text of `narration-annotated.txt`, to record or to generate in ElevenLabs, saved as `public/epNN/audio/vo.mp3`.
-- **Characters:** ready-to-paste image prompts for this cast, modelled on `episodes/ep02-the-letter/characters/image-prompts.md`, saved in the episode's `characters/` folder.
+**The voice: you make it.** Straight after the script is approved, follow "Generating the audio" in the `finel-script-writer` skill. In short: check the annotated narration, price it for free, ask once with the cost, and on their yes generate **one** take in ElevenLabs, save it, and check the words. Never without that yes, and never variants. If ElevenLabs isn't connected, ask them to connect it, or to bring the audio from somewhere else.
 
-**Protect their ElevenLabs credits.** Only generate the voice if they clearly say yes to it, after the script is final and with the cost in front of them. One voice, one take: never several voices of the same script. The full rules are under "Generating the audio" in the `finel-script-writer` skill; read them before any voice tool call. Paid character images follow the same rule: the cost first, then a yes. While you wait, plan the shots with the `video-director` skill and start the 3D places.
+**The characters: they supply these.** Give them ready-to-paste image prompts for this cast, modelled on `episodes/ep02-the-letter/characters/image-prompts.md`, and say to save the images in the episode's `characters/` folder. If you have a tool that can make them, offer it with the cost first, and wait for a yes.
+
+Put both in one message: the voice approval, and the image prompts. While you wait, plan the shots with the `video-director` skill and start the 3D places.
 
 ## Stage 7: Look check. *They approve it*
 

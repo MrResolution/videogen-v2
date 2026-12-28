@@ -56,7 +56,7 @@ Black-and-white photographic cut-outs with halftone texture and a thick white pa
 
 ## Sound
 
-- One warm narrator, mastered to -16 LUFS. Speed-up keeps the pitch.
+- One warm narrator, always the same: Michael C. Vincent - Confident, Expressive (ElevenLabs v4), mastered to -16 LUFS. Speed-up keeps the pitch.
 - Score: felt piano, music box and soft strings, in D major for warmth (`MAJ`) and B minor for worry (`MIN`), light plucks under explaining (`EXP`, `pulse=.75`).
 - Every paper object has a soft slap, every wipe a whoosh, every big number a `reveal()`. Music sits about 14 dB under the voice.
 - Near-silence before the biggest line.

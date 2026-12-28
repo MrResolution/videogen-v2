@@ -163,28 +163,49 @@ Each fact with its source link and year.
 
 Write cues the director can act on: a cue describes *what the viewer sees*, not camera jargon. Put every number shown on screen in an `[ON SCREEN]` cue so the animator can build it.
 
-### `narration-annotated.txt`: for the voiceover
+### `narration-annotated.txt`: the script for ElevenLabs
 
-This holds the spoken lines only, word for word the same as the VO in `script.md`, with ElevenLabs v4 audio tags:
+**Always write this yourself, together with `script.md`.** It's the exact text ElevenLabs v4 will speak: the VO lines word for word, plus audio tags that direct the performance. Nothing else goes in it: no headings, cues, notes or formatting.
 
-- **Tag where the delivery changes, not on every sentence.** A tag lasts until the next one. Typical moves: `[serious] [slowly]` for the hook, `[warmly]` when the story starts, `[playful]` or `[chuckles]` for a character's flaw, `[nervous]` for setbacks, `[calmly]` for the right response, `[dramatically]` for reveals, `[surprised]` for the shocking stat, `[softly]` for the motif line, `[upbeat]` for the subscribe ask.
-- **Tags describe how a line is spoken**, never actions or sound effects (`[smiling]` and `[music]` aren't performed).
-- **Pauses:** `[short pause]` before a reveal, `[pause]` between beats and `[long pause]` between sections, so the editor has room to cut. Ellipses give a thoughtful hesitation, and an em dash gives a quick beat.
-- **Emphasis:** capitalise a single word, sparingly ("put in LESS").
-- **Numbers:** digits and $ are fine on v4. Spell out ones that read ambiguously.
+- **Direct it like an actor.** Before tagging, mark where the feeling turns: the hook, the first warm moment, the setback, the reveal, the motif line, the sign-off. Put a tag there. A tag lasts until the next one, so don't tag every sentence; one change every one to three sentences is usual.
+- **How a line is spoken, in plain lower-case words:** `[serious]` `[warmly]` `[softly]` `[curious]` `[confident]` `[nervous]` `[calmly]` `[playful]` `[surprised]` `[sadly]` `[gently]` `[upbeat]` `[dramatically]` `[slowly]`, and sounds a voice makes: `[chuckles]` `[sighs]` `[exhales]`. Two can stack: `[softly] [slowly]`. No hyphens inside a tag.
+- **Never what someone does, or a sound effect:** `[smiling]`, `[music]` and `[door creaks]` aren't performed. Music and effects come from the mix.
+- **Pauses:** `[short pause]` before a reveal, `[pause]` between beats, `[long pause]` between sections. The picture needs that room. Ellipses give a thoughtful hesitation, an em dash a quick beat.
+- **Emphasis:** capitals on a single word, sparingly ("put in LESS").
+- **Characters' lines** stay in the narrator's voice, coloured with a tag, in quotation marks.
+- **Numbers** in normal written form ($5,000, 19.99%). Reword any that could be read two ways.
+- **A name it will probably misread:** put its IPA between slashes in this file only, such as `/ʃɪˈvɔːn/`, and tell the user.
 - **Channel name:** write "Finel A.I." so the voice reads the letters. Use it once, in the last subscribe ask. Never the website.
 
-### Generating the audio: spend as few ElevenLabs credits as possible
+Good examples are the narration files of episodes 1 and 2. Then run `python3 engine/voice.py check episodes/epNN-slug` and fix everything it lists. If the script changes later, change both files and run it again.
 
-**Never generate a voice without the person's clear yes to that exact generation.** Approving the script is not approval for the voice. One script gets **one voice and one take**.
+### Generating the audio
 
-1. **Check first.** If `public/epNN/audio/vo.mp3` exists, or `brief.md` says a voice was made, don't generate again. Use it.
-2. **Finish the words first.** The script must be approved and final. Every later wording change costs credits.
-3. **Choose the voice for free.** Suggest one fitting voice (the last one used, if `brief.md` or an earlier episode names it) and point to the voice library's ready-made samples. Never generate the script, or part of it, in several voices to compare.
-4. **Ask once,** with everything in one message: the voice, the number of characters, the estimated credits, and the balance if you can see it. An estimate must be a free one. Then wait for the yes.
-5. **Generate once.** If a call fails or seems slow, check whether the audio was made before doing anything else. Never repeat a call to retry without asking, because it charges again. Tell them that switching voice in the result is a new paid take.
-6. **Record it** in `brief.md` straight away: voice name and ID, model, settings, date and credits used. Earlier episodes lost this.
-7. **Fix small, not whole.** For a wrong word or a changed line, offer to generate only that sentence in the same voice and splice it in with FFmpeg. Ask first, with the cost. For pace, change `speed` in `episode.json`, which is free.
+**You make the voice, in ElevenLabs. Don't ask the user to go and get it.** Credits are protected by two rules: nothing is generated without their yes, and one script gets **one voice and one take**, never variants.
+
+**1. Before asking.** The script is approved and final, and `voice.py check` says READY. If `public/epNN/audio/vo.mp3` exists, use it and stop here.
+
+**2. Find the ElevenLabs tools.** Look for `creative_generate_speech` (search the available tools if it isn't loaded). **If it's missing or signed out, tell the user and give both ways on:**
+  - *Connect it (recommended):* add or reconnect the ElevenLabs connector in Claude's connector settings and sign in themselves, then say "continue". A new session may be needed; `brief.md` remembers where they were.
+  - *Bring the audio from somewhere else:* record it or use another tool, and save it as `public/epNN/audio/vo.mp3`. Give them the words without tags from `python3 engine/voice.py plain episodes/epNN-slug`.
+
+  Never ask for a password or key, and never switch to another paid service by yourself.
+
+**3. The voice.** The channel's voice is **Michael C. Vincent - Confident, Expressive**, `voice_id` `uju3wxzG5OhpWcoi3SMy`, model `eleven_v4`, default settings, as in episodes 1 and 2. Use it unless they ask for another. For another, search `creative_list_voices`, suggest one or two and share their ready-made preview links, which are free. Never generate samples to compare.
+
+**4. Price it for free.** Call `creative_generate_speech` with `estimate_only: true`, `generations_count: 1`, the model, the voice and the full narration as the prompt. Read the balance with `account_get_usage` if you have it. Keep the `flow_id` it returns.
+
+**5. Ask once,** in one short message: the voice, the length, the credits it will use and what's left afterwards, that it's one take, and that you'll save it into the project. Then wait. Approving the script, or "just make it", is not this yes. If there aren't enough credits, say so and stop.
+
+**6. Generate once.** The same call with that `flow_id` and `estimate_only: false`. **Always pass `generations_count: 1`: the tool makes two paid versions if you leave it out.** Check progress with `creative_get_flow_run_status`. If it seems slow or gives an error, look at the flow before anything else. Never call it again to retry without asking: that charges again. Tell them that switching the voice in the ElevenLabs view is a new paid take.
+
+**7. Save it.** Get the link with `creative_get_generations` (`full_res_url`) and run `python3 engine/voice.py save episodes/epNN-slug "<link>"`. If the link has expired, ask for it again; the take isn't lost.
+
+**8. Record it** in `brief.md` straight away: voice name and ID, model, settings, date, credits, `flow_id` and `generation_id`.
+
+**9. Check the words.** Run `engine/transcribe.py` and compare with the script. Tell them about anything skipped or misread.
+
+**10. Fix small, not whole.** For one wrong or changed line, offer to generate only that sentence in the same voice and splice it in with FFmpeg. Ask first, with the cost. For pace, change `speed` in `episode.json`, which is free.
 
 Previews, reference frames and sound tests never need a voice: `mix.py` works without one.
 
@@ -204,6 +225,6 @@ Run through this quickly:
 - [ ] There are 2 to 4 Canadian touches and no stereotype pileup
 - [ ] The disclaimer is on the end card
 - [ ] The spoken word count fits the target runtime, and you've reported it
-- [ ] `narration-annotated.txt` matches the VO word for word
+- [ ] `engine/voice.py check` says READY: the narration matches the VO word for word and the tags are valid
 
 Then tell the user, in a few plain sentences, the concept, the hook line, the twist, the playbook moves and the runtime, and ask what they'd like changed.
