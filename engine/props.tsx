@@ -38,6 +38,8 @@ export const Memory = ({ cool = 0, children }: { cool?: number; children: React.
     <Finish o={0.55} v={0.34} />
   </AbsoluteFill>;
 };
+/** The Finel AI logo with its name, centred on its position. For the plug and the end card. */
+export const Logo = ({ s = 260, name = true, c = CARD }: { s?: number; name?: boolean; c?: string }) => <div style={{ position: "absolute", transform: "translate(-50%,-50%)", display: "flex", alignItems: "center", gap: s * 0.2 }}><Img src={staticFile("brand/logo-1920.png")} style={{ width: s, height: s }} />{name ? <div style={{ fontFamily: "Inter", fontWeight: 800, fontSize: s * 0.6, letterSpacing: "-0.04em", color: c, whiteSpace: "nowrap" }}>Finel AI</div> : null}</div>;
 /** Warm light leak that opens and closes a memory. */
 export const Leak = ({ at, d = 0.95 }: { at: number; d?: number }) => { const t = useT(), u = (t - at) / d; if (u < -0.5 || u > 1) return null; const o = u < 0 ? io(1 + u * 2) : 1 - io(u); return <AbsoluteFill style={{ mixBlendMode: "screen", opacity: o, background: `radial-gradient(ellipse 90% 130% at ${20 + 60 * (u + 0.5)}% 40%, #fff3cf 0%, #ffc566 32%, rgba(216,110,40,.75) 58%, rgba(60,20,0,0) 88%)` }} />; };
 

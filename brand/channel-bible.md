@@ -11,6 +11,18 @@ The shared source of truth for every skill in this content pipeline: the writer 
 - **Website:** finel.ai. In narration, write "finel dot A.I."
 - **Call to action already in use:** "Book a consultation at finel.ai."
 
+### From the company website (saved pages from April 2026, `brand/reference/`)
+
+These may have changed. Check finel.ai before an episode relies on one.
+
+- **Tagline:** "Reimagining Finance with AI."
+- **Service lines:** Tax (personal, corporate, self-employed, bookkeeping), Mortgage, Finel Wealth, Finel Money. Also payroll, business registration and financial consulting.
+- **Who it serves:** individuals and businesses in Ontario.
+- **Company line in the site footer:** "Finel AI (DBA of ManDarshan Consulting Inc)", Carp, Ontario. The disclaimer below names "Finel AI Financial Services Inc." instead. **Ask the owner which legal name is right before using either in a video.**
+- **The site says Finel AI is not** a licensed CPA firm, a law firm or a registered investment adviser. Never call it one.
+- **Never promise** refund amounts, tax outcomes or CRA approval. The site's tax disclaimer rules this out.
+- **Finel AI Books** is the company's bookkeeping software. Its features are in `brand/reference/finel-ai-books-features.md`.
+
 ## Visual identity
 
 | Element | Value | Where it comes from |
@@ -20,7 +32,8 @@ The shared source of truth for every skill in this content pipeline: the writer 
 | Coral (loss, cost) | `#E8735A` | `engine/lib.tsx` |
 | Yellow (child, memory object) | `#F5B82E` | `engine/lib.tsx` |
 | Typeface | Inter | `public/inter.woff2` |
-| Logo | `public/logo.png` | supplied brand file |
+| Logo | `public/logo.png`, large: `public/brand/logo-1920.png`, in code: `<Logo />` | supplied brand file |
+| Everything else | see `brand/ASSETS.md` | |
 
 Pick other colours to suit each episode, but navy and cyan should stay recognisable on brand moments: the logo, the plug and the end card.
 

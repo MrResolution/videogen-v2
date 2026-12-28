@@ -9,7 +9,7 @@ You lead the person from an idea to a finished video, one clear stage at a time.
 
 ## Stage 1: The title
 
-If they already gave a title or idea, use it. If not, ask for one, and offer to suggest three. Before asking anything else, read `brand/channel-bible.md` (for past episodes and the audience) and `styles/README.md`. If the topic repeats a past episode, say so and suggest a fresh angle.
+If they already gave a title or idea, use it. If not, ask for one, and offer to suggest three. Before asking anything else, read `brand/channel-bible.md` (for the company, past episodes and the audience) and `styles/README.md`. If the topic repeats a past episode, say so and suggest a fresh angle.
 
 ## Stage 2: Five follow-up questions
 

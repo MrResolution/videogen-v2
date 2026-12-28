@@ -33,7 +33,7 @@ The house style is ready to use. The others are experimental: Claude makes sampl
 | `docs/` | [The style guide](docs/STYLE_GUIDE.md), [the steps](docs/PIPELINE.md) and frames from the finished videos |
 | `.claude/skills/` | The guided flow (`create-video`), script writer, director, and editor with 3D |
 | `styles/` | [The styles to choose from](styles/README.md) |
-| `brand/` | The channel bible: company facts, audience, rules, episode list |
+| `brand/` | The channel bible (company facts, audience, rules, episode list) and the [company asset list](brand/ASSETS.md) |
 | `engine/` | The shared code: animation, 3D sets, black-and-white bake, character cutter, sound, render |
 | `episodes/_template/` | The starting point for new episodes |
 | `episodes/ep01-…`, `ep02-…` | The finished episodes: scripts, direction, characters and frozen code |
@@ -41,9 +41,9 @@ The house style is ready to use. The others are experimental: Claude makes sampl
 
 Finished films, sound mixes and raw 3D renders are not stored, because the code rebuilds them.
 
-## Using another brand
+## Company assets
 
-Change `brand/channel-bible.md`, `public/logo.png`, the pop-up name (`name` on `SubscribePopup`) and, if you want, the colours at the top of `engine/lib.tsx`.
+This repository is for Finel AI. Logos, backgrounds, the outro, website pages and product notes are listed in [brand/ASSETS.md](brand/ASSETS.md).
 
 ## Before sharing outside the company
 
