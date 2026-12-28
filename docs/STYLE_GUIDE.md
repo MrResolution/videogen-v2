@@ -54,6 +54,10 @@ Everything else is black, white and grey. One accent colour per person. Warm lig
 
 Black-and-white photographic cut-outs with halftone texture and a thick white paper border, one coloured garment each. They stand in the 3D sets and on paper. Their heads turn, one arm may swing, and they breathe. Never faces drawn in code, never 3D people. Prompts that work are in `episodes/ep02-the-letter/characters/image-prompts.md`.
 
+## Video clips
+
+Rare, at most two an episode, 6 seconds each. Only for movement that code can't do well, such as water, smoke or a crowd. They must look like the same miniature world, with the people still paper cut-outs on top.
+
 ## Sound
 
 - One warm narrator, always the same: Michael C. Vincent - Confident, Expressive (ElevenLabs v4), mastered to -16 LUFS. Speed-up keeps the pitch.

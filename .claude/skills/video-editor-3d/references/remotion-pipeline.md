@@ -27,6 +27,10 @@ Import from `../../engine/lib`, `../../engine/props` and `../../engine/Subscribe
 - Props in `lib`: `Coin`, `Calendar`, `Tile`, `Envelope`, `Cup`, `Sandwich`, `Bag`, `Stroller`, `HouseIcon`, `Blocks`, `Card`, `Clock`, `Cross`, `Stack`, `Sheets`, `Worker`, `Ball`, `Globe`. In `props`: `Letter`, `Pen`, `BankIcon`, `Jar`, `Bubble`, `Check`, `Marks`. `Logo` is for channel art and thumbnails, not for pitching the company in an episode.
 - New props: draw them in `<Svg>` around (0, 0) with the outline style `S` (ink, 7 px, round joins).
 
+## Video clips
+
+`<Clip n from x y scale />` plays `public/<id>/clips/<n>.mp4` full screen in the episode's look, muted, from second `from` of the clip. Put cut-out people and paper on top of it. Clips are paid for, so use one only if it was approved in stage 6.
+
 ## Subscribe pop-up
 
 `<SubscribePopup t={useT()} at click bell off name="Finel AI" />`, with the same times given to `s.subscribe(...)` in `mix.py`.

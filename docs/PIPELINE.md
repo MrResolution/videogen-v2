@@ -11,7 +11,7 @@ Run everything from the repository root. `ep03 the-slug` stands for your episode
 | 3 | Voice | `python3 engine/voice.py check episodes/ep03-the-slug`. After your yes to the cost, Claude generates one take in ElevenLabs and saves it with `engine/voice.py save`. Without ElevenLabs, save your own recording as `public/ep03/audio/vo.mp3` | the voice |
 | 4 | Word timings | `python3 engine/transcribe.py episodes/ep03-the-slug` | `public/ep03/audio/words.json` |
 | 5 | Direction | `video-director` skill, with `docs/STYLE_GUIDE.md` as the look bible | `direction/` |
-| 6 | People | Generate sheets by hand from `image-prompts.md` in ep02, save them in `characters/`, fill in `puppets.json`, then `python3 engine/cut_puppets.py episodes/ep03-the-slug` | `public/ep03/puppets/` |
+| 6 | People | After your yes to the cost, Claude makes the character sheets in ElevenLabs and saves them with `engine/save_media.py` (or you put your own in `characters/`), fill in `puppets.json`, then `python3 engine/cut_puppets.py episodes/ep03-the-slug` | `public/ep03/puppets/` |
 | 7 | Places | Write `sets.py`, preview with `SAMPLES=8 PCT=35 engine/render_sets.sh episodes/ep03-the-slug street`, then run it without those settings | `public/ep03/raw/` |
 | 8 | Black and white | `python3 engine/bake.py episodes/ep03-the-slug` | `public/ep03/bw/` |
 | 9 | Shots | Write `story.tsx`. Set `end` and `speed` in `episode.json` | the film |
