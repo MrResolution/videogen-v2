@@ -19,6 +19,7 @@
   "include": [
     "engine",
     "shared",
-    "episodes"
+    "episodes",
+    "styles"
   ]
 }

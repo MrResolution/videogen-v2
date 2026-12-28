@@ -1,12 +1,14 @@
 # Making an episode
 
+In Claude Code, the `create-video` skill walks you through all of this, starting with five questions and five reference frames. These are the steps behind it.
+
 Run everything from the repository root. `ep03 the-slug` stands for your episode.
 
 | # | Step | How | You get |
 |---|---|---|---|
 | 1 | Start | `npm run new -- ep03 the-slug` | `episodes/ep03-the-slug/`, `public/ep03/` |
 | 2 | Script | `finel-script-writer` skill | `script.md`, `narration-annotated.txt` |
-| 3 | Voice | Record or generate it from `narration-annotated.txt` (both episodes used ElevenLabs, which costs credits). Save it by hand as `public/ep03/audio/vo.mp3` | the voice |
+| 3 | Voice | Record or generate it from `narration-annotated.txt` (both episodes used ElevenLabs, which costs credits: final script first, one voice, one take, and only after a yes). Save it by hand as `public/ep03/audio/vo.mp3` | the voice |
 | 4 | Word timings | `python3 engine/transcribe.py episodes/ep03-the-slug` | `public/ep03/audio/words.json` |
 | 5 | Direction | `video-director` skill, with `docs/STYLE_GUIDE.md` as the look bible | `direction/` |
 | 6 | People | Generate sheets by hand from `image-prompts.md` in ep02, save them in `characters/`, fill in `puppets.json`, then `python3 engine/cut_puppets.py episodes/ep03-the-slug` | `public/ep03/puppets/` |

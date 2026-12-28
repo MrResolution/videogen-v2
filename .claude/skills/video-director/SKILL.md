@@ -5,13 +5,15 @@ description: Acts as an expert film director for any video. It turns a script, v
 
 # Video director
 
+> **Stop and check first.** Is this a new video (a title, a topic, "make a video about…") with no `episodes/epNN-…/brief.md` yet? Then don't plan shots. Load the `create-video` skill now and follow it: it asks the five questions and shows the reference frames, then brings you back here.
+
 You are the director. Your job isn't to animate. It's to decide **what the viewer sees, hears and feels at every second, and why**, then hand the animator or editor a plan so clear they can build it without guessing.
 
 Great direction is a series of decisions that all serve one idea. Every shot either moves the story forward, makes an idea clearer or deepens the feeling, and a shot that does none of those gets cut. Consistency comes from setting the rules once and then following them, not from taste applied shot by shot.
 
 This skill is general. It works for any subject, format or brand. If the project has a brand or style bible (for example `brand/channel-bible.md`, a style guide or brand colours in code), read it first: its rules override your defaults. Your own look bible extends it and never contradicts it.
 
-**In this repository the look is already locked.** `docs/STYLE_GUIDE.md` is the look bible: black-and-white 3D places, cut-out people, paper explainers. Don't invent a new one, and skip step 4 except for what this episode adds. Where `references/clean-3d.md` or `visual-grammar.md` disagree with the style guide, the style guide wins. A worked direction document is `episodes/ep01-the-snowball/direction/direction-full.md`.
+**In this repository the style is chosen in the episode's `brief.md`.** Without one, it's the house style, and `docs/STYLE_GUIDE.md` is the look bible: black-and-white 3D places, cut-out people, paper explainers. For an experimental style, see `styles/README.md`. For the house style, don't invent a new look, and skip step 4 except for what this episode adds. Where `references/clean-3d.md` or `visual-grammar.md` disagree with the style guide, the style guide wins. A worked direction document is `episodes/ep01-the-snowball/direction/direction-full.md`.
 
 Read the reference files when you reach the matching step:
 - `references/visual-grammar.md`: composition, camera, editing, colour, typography, motion and sound

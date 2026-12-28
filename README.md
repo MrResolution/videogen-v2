@@ -18,7 +18,11 @@ npm run render -- episodes/_template
 
 ## Make a new video
 
-**With Claude Code:** open this folder as the project and say, for example, *"Make the next episode, about RRSPs."* The skills load by themselves and follow the locked look.
+**With Claude Code:** open this folder as the project and give it a title, for example *"Make a video: Why your RRSP refund isn't free money."* Claude asks five follow-up questions with suggestions (style, angle, character, takeaway, length), shows you five reference frames of your video, writes the script, and builds the video once you approve each step.
+
+![The styles to choose from](styles/styles.jpg)
+
+The house style is ready to use. The others are experimental: Claude makes sample frames for you to approve first.
 
 **By hand:** `npm run new -- ep03 the-slug`, then follow [docs/PIPELINE.md](docs/PIPELINE.md).
 
@@ -27,7 +31,8 @@ npm run render -- episodes/_template
 | Folder | What it holds |
 |---|---|
 | `docs/` | [The style guide](docs/STYLE_GUIDE.md), [the steps](docs/PIPELINE.md) and frames from the finished videos |
-| `.claude/skills/` | Script writer, director, and editor with 3D |
+| `.claude/skills/` | The guided flow (`create-video`), script writer, director, and editor with 3D |
+| `styles/` | [The styles to choose from](styles/README.md) |
 | `brand/` | The channel bible: company facts, audience, rules, episode list |
 | `engine/` | The shared code: animation, 3D sets, black-and-white bake, character cutter, sound, render |
 | `episodes/_template/` | The starting point for new episodes |

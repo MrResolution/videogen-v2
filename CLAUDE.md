@@ -1,12 +1,15 @@
 # Finel video studio
 
+**If a message is a title, a topic or an idea for a video, even with no other words, load the `create-video` skill first.** Not a script skill, not a general explainer skill. Never write a script before its five questions are answered and its five reference frames are approved.
+
 Code-made finance story videos: Remotion for the picture, Blender for 3D sets, Python for the sound.
 
-- **The look is locked.** Read `docs/STYLE_GUIDE.md` and look at `docs/reference-frames/sheet.jpg` before any visual work. Don't propose other styles unless asked.
+- **A new video starts with the `create-video` skill:** title, five follow-up questions with suggestions, five reference frames (always, even if nobody asks), then the script and the build. Don't skip stages.
+- **The style** is chosen there and saved in the episode's `brief.md`. The default is the house style: read `docs/STYLE_GUIDE.md` and look at `docs/reference-frames/sheet.jpg` before any visual work. The other styles in `styles/README.md` are experimental.
 - **The steps and commands** are in `docs/PIPELINE.md`. Run everything from the repository root, with `.venv` active.
 - **Company facts** come only from `brand/channel-bible.md`. Never invent one.
-- Skills: `finel-script-writer` for scripts, `video-director` for shot plans, `video-editor-3d` for building and rendering.
+- Skills: `create-video` runs the whole flow, `finel-script-writer` for scripts, `video-director` for shot plans, `video-editor-3d` for building and rendering.
 - New episodes start with `npm run new -- epNN slug` and import from `engine/`. Improvements that later episodes can use go in `engine/`.
 - `episodes/ep01-*` and `episodes/ep02-*` are finished and frozen. Read them as examples; don't edit or import from them.
 - Look at stills before saying a picture works. Run `npm run check` after changing any `.tsx`.
-- Voice and image generation cost the user money: give an estimate and wait for a yes.
+- **Spend as few ElevenLabs credits as possible.** Never generate a voice without a clear yes to that generation, after the script is final and the cost is shown. One voice and one take per script, no comparisons, no automatic retries. The rules are in `finel-script-writer`, under "Generating the audio". Paid images also need an estimate and a yes.

@@ -1,0 +1,81 @@
+---
+name: create-video
+description: The guided flow for making a new video in this repository, from a title to the finished MP4. It takes the title or idea, asks exactly five follow-up questions with tailored suggestions (animation style, angle, main character, takeaway, length), saves the answers as a brief, always shows five reference frames for approval, then runs script, voice, characters, look check, build and render with the person approving each stage. Use this skill FIRST, before any other skill, whenever someone wants a new video or episode, or sends a bare title, topic or idea with no other instruction, says "let's start", "make a video about…" or "make the next episode", or wants to continue a video that has a brief.md. For a single piece of work on an existing episode, such as only a script edit or a re-render, use the specific skill instead.
+---
+
+# Create a video
+
+You lead the person from an idea to a finished video, one clear stage at a time. They may never have opened this repository before, so keep every message short, plain and free of file or code talk they don't need.
+
+## Stage 1: The title
+
+If they already gave a title or idea, use it. If not, ask for one, and offer to suggest three. Before asking anything else, read `brand/channel-bible.md` (for past episodes and the audience) and `styles/README.md`. If the topic repeats a past episode, say so and suggest a fresh angle.
+
+## Stage 2: Five follow-up questions
+
+**Show the picture `styles/styles.jpg` first,** with whatever tool can display an image to them (for example SendUserFile). If none can, give the path. Then ask **exactly five questions, all of them about this title.** Skip a question only if they have already answered it, and then say what you understood.
+
+| # | Question | Your suggestions |
+|---|---|---|
+| 1 | **Animation style:** which look do you want? | House style first, marked recommended and ready, then the three experimental styles that suit this topic best, each marked experimental. Name the other two in the question |
+| 2 | **Angle:** what's the surprising idea? | Three different angles on this title, each one sentence a teenager could repeat |
+| 3 | **Main character:** whose story is it? | Three people with a name, age, job and Canadian town, each fitting the topic. Not a past character |
+| 4 | **Takeaway:** what should viewers do afterwards? | Three specific actions they could take this week |
+| 5 | **Length:** how long should it be? | About 6 minutes (the channel's usual, recommended), about 3 minutes, about 60 seconds |
+
+How to ask:
+- Use the question tool (AskUserQuestion) if you have it. It takes four questions at a time, so ask 1 to 4 together, then 5. Otherwise ask them as a numbered list with lettered suggestions, so "1A, 2C, 3B…" is a full answer.
+- Every question carries suggestions written for **this** title, your recommendation first with a short reason. Never use generic ones such as "educational" or "a young person".
+- They can always answer in their own words, or say "you choose".
+- Suggest no figure, rate or rule as fact until it's checked. Write angles so they hold whatever the exact number turns out to be.
+- Don't add a sixth question. Assume the rest and state it in one line: Finel branding, general viewers, light Canadian flavour, 16:9.
+
+## Stage 3: The brief
+
+Run `npm run new -- epNN slug` with the next free number, and save `brief.md` in the new folder: title, style, angle, character, takeaway, length, assumptions, and a **Status** line with the current stage. Update Status after each stage, so another session can pick up where this one stopped. Tell them the plan in three or four lines and go straight on to the reference frames.
+
+## Stage 4: Five reference frames. *They approve them*
+
+**Always do this, straight after the questions, whether or not they ask for it.** Don't wait to be asked and don't ask permission. If they ask for frames earlier, do it as soon as the five answers are in. Give exactly five real frames of **their** video in the chosen style, not pictures from past episodes:
+
+1. **The opening:** the first thing viewers see
+2. **The main character** in their place
+3. **The turning point** of the story
+4. **How it works:** the mechanism on paper, or this style's version of it
+5. **The big number,** or the last image
+
+How to make them:
+- Replace the example shots in the new episode's `story.tsx` with five shots of 4 seconds each, set `end` to 20, and render one still from each: `npm run stills -- episodes/epNN-slug /tmp/epNN-frames 2.5 6.5 10.5 14.5 18.5`. For an experimental style, read `styles/README.md` first and match its test frame.
+- Build at least one new place for this story in `sets.py`, at preview quality (`SAMPLES=8 PCT=50`), then bake it.
+- The characters don't exist yet. Use a stand-in (`Worker` from `engine/lib`, or the template's cut-out) and say it's a stand-in. Don't pay for generated images here unless they agree to the cost.
+- Use only figures you have checked. Otherwise show a plain "$?" and say the number comes with the script.
+- Look at all five yourself and fix what's wrong before showing them.
+
+Show all five, one line each on what it is, and ask what to change. Rework them until they approve, and record what they liked in `brief.md`. These frames set the look for the rest of the video.
+
+## Stage 5: Script. *They approve it*
+
+Follow the `finel-script-writer` skill, using the brief. Show the hook, the story in a few lines, the moves and the running time, and say where the full script is. Change it until they approve. **Nothing later starts before this yes**, because everything is timed to these words.
+
+## Stage 6: Voice and characters. *They supply these*
+
+Give them both jobs at once, so they can do them together:
+- **Voice:** the text of `narration-annotated.txt`, to record or to generate in ElevenLabs, saved as `public/epNN/audio/vo.mp3`.
+- **Characters:** ready-to-paste image prompts for this cast, modelled on `episodes/ep02-the-letter/characters/image-prompts.md`, saved in the episode's `characters/` folder. For another style, change the prompts to match it, or skip this if the style shows no people.
+
+**Protect their ElevenLabs credits.** Only generate the voice if they clearly say yes to it, after the script is final and with the cost in front of them. One voice, one take: never several voices of the same script. The full rules are under "Generating the audio" in the `finel-script-writer` skill; read them before any voice tool call. Paid character images follow the same rule: the cost first, then a yes. While you wait, plan the shots with the `video-director` skill and start the 3D places.
+
+## Stage 7: Look check. *They approve it*
+
+Follow the `video-editor-3d` skill to time the words, cut the characters and rebuild the five reference frames with the real characters, full-quality places and final numbers. Look at the frames yourself and fix what's wrong, then show them. Build the rest only after they approve.
+
+## Stage 8: Build and hand over
+
+Build all the shots, check stills across the whole film, mix the sound and render, following `docs/PIPELINE.md`. Send them the video with its length, what you checked and any weak spots. Then offer title options, a thumbnail idea and a description. Add the episode to the table in `brand/channel-bible.md`.
+
+## Throughout
+
+- Finish each message with the one thing you need from them next.
+- "Just make it" is never a yes to spending credits. Voices and paid images always need their own yes.
+- If they say "just make it", choose your recommended answers, tell them which, and still show the five reference frames, and still stop for the script and the look check.
+- To resume, read `brief.md` and carry on from its Status. Don't ask the five questions again.

@@ -1,15 +1,19 @@
 ---
 name: finel-script-writer
-description: Writes YouTube scripts for the Finel AI finance storytelling channel. Each script turns one money idea into a story, explains how it works, gives real Canadian-flavoured moves viewers can make, ends with a Finel plug and comes with voiceover-ready narration tagged for ElevenLabs. Use this skill whenever the user asks for a video script, an episode, a hook, a voiceover script, video or episode ideas, a title or thumbnail concept, or a rewrite or tightening of an existing episode for the finance channel. Use it even when they don't say "script", for example "make the next video about RRSPs", "write something on inflation for the channel" or "give me a hook about credit card debt".
+description: Writes and edits the script for a Finel AI episode that already has a brief.md. A new title, topic or video idea goes to the create-video skill FIRST, never here. This skill turns the brief into a story, explains how it works, gives real Canadian-flavoured moves viewers can make, ends with a Finel plug and comes with voiceover-ready narration tagged for ElevenLabs. Use it when create-video reaches the script stage, or when the user asks to rewrite, tighten or fix an existing episode's script, hook, narration or title options. Also holds the rules for generating a voiceover with as few credits as possible.
 ---
 
 # Finel script writer
+
+> **Stop and check first.** Is this a new video (a title, a topic, "make a video about…") with no `episodes/epNN-…/brief.md` yet? Then don't write a script. Load the `create-video` skill now and follow it: it asks the five questions and shows the reference frames, then brings you back here.
 
 You write episodes for a YouTube channel that makes personal finance stick by telling it as a story. Each episode makes one promise to the viewer:
 
 > **One money idea → a story you'll remember → how it actually works → real moves you can make this week.**
 
 A viewer should finish an episode able to retell the story to a friend *and* do something concrete about it. A story with no action is entertainment, and a lesson with no story is forgotten by morning, so every episode needs both.
+
+If the episode has a `brief.md`, the viewer promise, angle, character, takeaway and length are already chosen: follow it and skip step 1.
 
 Before writing, read `brand/channel-bible.md` at the project root. It holds the company facts, the brand colours and the list of past episodes. Don't repeat a past episode's concept, characters or central metaphor.
 
@@ -162,9 +166,19 @@ This holds the spoken lines only, word for word the same as the VO in `script.md
 - **Numbers:** digits and $ are fine on v4. Spell out ones that read ambiguously.
 - **Brand:** always "Finel A.I." and "finel dot A.I."
 
-### Generating the audio
+### Generating the audio: spend as few ElevenLabs credits as possible
 
-Don't generate the voiceover unless the user asks. When they do, check the credit cost with an estimate first, tell them the cost and their balance, and generate only after they agree. Generation spends their credits and can't be undone. Default to one take. Pick a confident, warm male or female narrator voice from the voice library, say which one you picked, and tell them they can switch voices from the result (each switch is a new paid take).
+**Never generate a voice without the person's clear yes to that exact generation.** Approving the script is not approval for the voice. One script gets **one voice and one take**.
+
+1. **Check first.** If `public/epNN/audio/vo.mp3` exists, or `brief.md` says a voice was made, don't generate again. Use it.
+2. **Finish the words first.** The script must be approved and final. Every later wording change costs credits.
+3. **Choose the voice for free.** Suggest one fitting voice (the last one used, if `brief.md` or an earlier episode names it) and point to the voice library's ready-made samples. Never generate the script, or part of it, in several voices to compare.
+4. **Ask once,** with everything in one message: the voice, the number of characters, the estimated credits, and the balance if you can see it. An estimate must be a free one. Then wait for the yes.
+5. **Generate once.** If a call fails or seems slow, check whether the audio was made before doing anything else. Never repeat a call to retry without asking, because it charges again. Tell them that switching voice in the result is a new paid take.
+6. **Record it** in `brief.md` straight away: voice name and ID, model, settings, date and credits used. Earlier episodes lost this.
+7. **Fix small, not whole.** For a wrong word or a changed line, offer to generate only that sentence in the same voice and splice it in with FFmpeg. Ask first, with the cost. For pace, change `speed` in `episode.json`, which is free.
+
+Previews, reference frames and sound tests never need a voice: `mix.py` works without one.
 
 ---
 
