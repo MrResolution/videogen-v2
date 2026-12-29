@@ -14,3 +14,4 @@ if command -v blender >/dev/null || [ -n "${BLENDER:-}" ] || flatpak info org.bl
 echo
 echo "Ready. Next:  source .venv/bin/activate   then   npm run render -- episodes/_template"
 echo "For word timings from a voiceover, also run:  pip install faster-whisper"
+echo "For the free local voice (about 1 GB), also run:  python3 engine/kokoro_voice.py setup"

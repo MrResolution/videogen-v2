@@ -8,7 +8,7 @@ Run everything from the repository root. `ep03 the-slug` stands for your episode
 |---|---|---|---|
 | 1 | Start | `npm run new -- ep03 the-slug` | `episodes/ep03-the-slug/`, `public/ep03/` |
 | 2 | Research and script | `finel-script-writer` skill. Research: [RESEARCH.md](RESEARCH.md) | `research.md`, `script.md`, `narration-annotated.txt` |
-| 3 | Voice | `python3 engine/voice.py check episodes/ep03-the-slug`. After your yes to the cost, Claude generates one take in ElevenLabs and saves it with `engine/voice.py save`. Without ElevenLabs, save your own recording as `public/ep03/audio/vo.mp3` | the voice |
+| 3 | Voice | `python3 engine/voice.py check episodes/ep03-the-slug`, then choose. **ElevenLabs:** after your yes to the cost, Claude generates one take and saves it with `engine/voice.py save`. **Kokoro, free and local:** `python3 engine/kokoro_voice.py make episodes/ep03-the-slug`. **Your own recording:** save it as `public/ep03/audio/vo.mp3` | the voice |
 | 4 | Word timings | `python3 engine/transcribe.py episodes/ep03-the-slug` | `public/ep03/audio/words.json` |
 | 5 | Direction | `video-director` skill, with `docs/STYLE_GUIDE.md` as the look bible | `direction/` |
 | 6 | People | After your yes to the cost, Claude makes the character sheets in ElevenLabs and saves them with `engine/save_image.py` (or you put your own in `characters/`), fill in `puppets.json`, then `python3 engine/cut_puppets.py episodes/ep03-the-slug` | `public/ep03/puppets/` |
@@ -23,6 +23,7 @@ Live preview: `npm run studio -- episodes/ep03-the-slug/Episode.tsx`. Type check
 
 ## Things to know
 
+- **The local voice.** `python3 engine/kokoro_voice.py setup` installs Kokoro once, about 1 GB in `~/.cache/kokoro`. It runs on the processor. `--voice blend`, `--voice deeper` or `--voice female` changes the voice, `--out file.mp3` writes a copy to compare or a free draft to hear before paying for ElevenLabs, and `pronounce.json` in the episode's folder fixes names. It never replaces a paid take.
 - **Story seconds.** Every time in `story.tsx` and `mix.py` is a second in the original voice take, read off `words.json`. `speed` in `episode.json` then speeds up picture and sound together, so cues never need editing. After changing `speed` or a cue, run `mix.py` again before rendering.
 - **words.json is a reference.** No code reads it. Whisper splits numbers ("$24", ",000") and misspells names, so trust its times, not its text.
 - **Automatic sounds.** `foley_from("story.tsx")` only sees times written as plain numbers, such as `at={5.4}`. Computed times need their own line in `mix.py`.

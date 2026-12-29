@@ -1,6 +1,6 @@
 ---
 name: finel-script-writer
-description: Writes and edits the script for a Finel AI episode that already has a brief.md. A new title, topic or video idea goes to the create-video skill FIRST, never here. This skill turns the brief into a story, explains how it works, gives real Canadian-flavoured moves viewers can make, signs off as a creator with no company pitch, and comes with voiceover-ready narration tagged for ElevenLabs. Use it when create-video reaches the script stage, or when the user asks to rewrite, tighten or fix an existing episode's script, hook, narration or title options. Also holds the rules for generating a voiceover with as few credits as possible.
+description: Writes and edits the script for a Finel AI episode that already has a brief.md. A new title, topic or video idea goes to the create-video skill FIRST, never here. This skill turns the brief into a story, explains how it works, gives real Canadian-flavoured moves viewers can make, signs off as a creator with no company pitch, and comes with voiceover-ready narration tagged for ElevenLabs, which the free local Kokoro voice can read too. Use it when create-video reaches the script stage, or when the user asks to rewrite, tighten or fix an existing episode's script, hook, narration or title options. Also holds the rules for generating the voiceover, with ElevenLabs or locally with Kokoro.
 ---
 
 # Finel script writer
@@ -163,9 +163,9 @@ Each fact with its source link and year.
 
 Write cues the director can act on: a cue describes *what the viewer sees*, not camera jargon. Put every number shown on screen in an `[ON SCREEN]` cue so the animator can build it.
 
-### `narration-annotated.txt`: the script for ElevenLabs
+### `narration-annotated.txt`: the script for the voice
 
-**Always write this yourself, together with `script.md`.** It's the exact text ElevenLabs v4 will speak: the VO lines word for word, plus audio tags that direct the performance. Nothing else goes in it: no headings, cues, notes or formatting.
+**Always write this yourself, together with `script.md`.** It's the exact text the voice will speak: the VO lines word for word, plus audio tags that direct the performance. Write it for ElevenLabs v4, whichever voice they choose: Kokoro reads the same file. Nothing else goes in it: no headings, cues, notes or formatting.
 
 - **Direct it like an actor.** Before tagging, mark where the feeling turns: the hook, the first warm moment, the setback, the reveal, the motif line, the sign-off. Put a tag there. A tag lasts until the next one, so don't tag every sentence; one change every one to three sentences is usual.
 - **How a line is spoken, in plain lower-case words:** `[serious]` `[warmly]` `[softly]` `[curious]` `[confident]` `[nervous]` `[calmly]` `[playful]` `[surprised]` `[sadly]` `[gently]` `[upbeat]` `[dramatically]` `[slowly]`, and sounds a voice makes: `[chuckles]` `[sighs]` `[exhales]`. Two can stack: `[softly] [slowly]`. No hyphens inside a tag.
@@ -175,18 +175,46 @@ Write cues the director can act on: a cue describes *what the viewer sees*, not 
 - **Characters' lines** stay in the narrator's voice, coloured with a tag, in quotation marks.
 - **Numbers** in normal written form ($5,000, 19.99%). Reword any that could be read two ways.
 - **A name it will probably misread:** put its IPA between slashes in this file only, such as `/ʃɪˈvɔːn/`, and tell the user.
-- **Channel name:** write "Finel A.I." so the voice reads the letters. Use it once, in the last subscribe ask. Never the website.
+- **Channel name: voices say "Final" if you just write "Finel".** The owner reported it on 2026-12-29, and episode 3 has it. It's said **fin-ELL** (the owner's choice, 2026-12-29), saved in `brand/pronunciations.json`: in this file only, write that IPA between slashes in place of the word, then "A.I." so the voice reads the letters, as in `/fɪˈnɛl/ A.I.`. `voice.py check` stops you if you forget. Use it once, in the last subscribe ask. Never the website.
 
 Good examples are the narration files of episodes 1 and 2. Then run `python3 engine/voice.py check episodes/epNN-slug` and fix everything it lists. If the script changes later, change both files and run it again.
 
 ### Generating the audio
 
-**You make the voice, in ElevenLabs. Don't ask the user to go and get it.** Credits are protected by two rules: nothing is generated without their yes, and one script gets **one voice and one take**, never variants.
+**You make the voice. Don't ask the user to go and get it.**
 
-**1. Before asking.** The script is approved and final, and `voice.py check` says READY. If `public/epNN/audio/vo.mp3` exists, use it and stop here.
+**First, ask which voice they want: ElevenLabs or Kokoro on this computer.** Ask for every video, as described in Stage 6 of the `create-video` skill, unless they have already chosen for this one (see `brief.md`). Never pick for them, and never switch from one to the other without asking, even if one fails. Then follow the part below that matches.
 
-**2. Find the ElevenLabs tools.** Look for `creative_generate_speech` (search the available tools if it isn't loaded). **If it's missing or signed out, tell the user and give both ways on:**
+Before either: the script is approved and final, and `voice.py check` says READY. If `public/epNN/audio/vo.mp3` exists, use it and stop here, unless they asked for a different voice.
+
+#### If they chose Kokoro (free, local)
+
+**1. Is it installed?** Run `python3 engine/kokoro_voice.py status`. If not, tell them it downloads about 1 GB from GitHub, PyPI and Hugging Face into `~/.cache/kokoro`, outside the repository, and wait for a yes. Then run `python3 engine/kokoro_voice.py setup`.
+
+**2. Make it, with this command only:** `python3 engine/kokoro_voice.py make episodes/epNN-slug`. It holds the improved recipe that was tested against ElevenLabs on episode 3: the right pronunciation library, a blend of two male voices with stronger delivery, sentences spoken in groups with real pauses, light mastering, and a check of every word. **Never call `kokoro-onnx` directly or write a new script for it:** the package's defaults are the flat, mispronounced version this replaced. It uses the processor, not the graphics card, and takes a few minutes, so run it in the background.
+
+**3. The voice.** `emotional` is the default: the owner picked it by ear on 2026-12-29. It's slower, with stronger delivery. If they don't like it, offer `--voice blend` (the same voice, quicker and plainer), `--voice deeper` (male) or `--voice female`. Retakes are free, so add `--out some/file.mp3` to compare without replacing anything.
+
+**4. Read what it prints.**
+  - `FIX`: a word came out wrong. Reword that sentence in both script files, with their OK, or add a `[short pause]` before it. Then make it again.
+  - `LISTEN`: a name it had to guess, or one the check can't judge, such as "Finel". Ask them to listen to that line. If it's wrong, put the sounds in `episodes/epNN-slug/pronounce.json`, such as `{"Siobhan": "ʃɪˈvɔːn"}`, and make it again. The channel name goes in `brand/pronunciations.json` instead, for every video.
+  - `NOT PERFORMED`: tags it can't act, such as `[chuckles]`. Tell them.
+
+**5. Let them hear it.** You can't judge how it sounds, so send them the file and ask. If it's too flat for the emotional lines, say so honestly and offer ElevenLabs. More tuning probably won't fix that.
+
+**6. Record it** in `brief.md`: Kokoro, which voice, the date, and any names you corrected. Then run `engine/transcribe.py`, as for any voice. After every retake, run it again and re-time any shots already built.
+
+#### If they chose ElevenLabs (paid)
+
+**Offer a free Kokoro draft first** (the owner's choice, 2026-12-29), so problems in the script are heard before any credits are spent. If Kokoro is installed and they don't decline: `python3 engine/kokoro_voice.py make episodes/epNN-slug --out episodes/epNN-slug/out/draft-voice.mp3`. Send it, and ask what to change in the words, not in the voice. Fix the script with them, then carry on below. To make another draft, use a new file name. The draft is only for listening: never time shots to it, because ElevenLabs will speak at a different pace. Hearing it is not a yes to the paid take.
+
+Credits are protected by two rules: nothing is generated without their yes, and one script gets **one voice and one take**, never variants. Follow these steps in order.
+
+**1. Before asking.** If the saved voice is a paid take, use it and stop. A Kokoro take can be replaced: `voice.py save` allows that.
+
+**2. Find the ElevenLabs tools.** Look for `creative_generate_speech` (search the available tools if it isn't loaded). **If it's missing or signed out, tell the user and give the ways on:**
   - *Connect it (recommended):* add or reconnect the ElevenLabs connector in Claude's connector settings and sign in themselves, then say "continue". A new session may be needed; `brief.md` remembers where they were.
+  - *Use Kokoro instead:* free, on this computer, if they say so.
   - *Bring the audio from somewhere else:* record it or use another tool, and save it as `public/epNN/audio/vo.mp3`. Give them the words without tags from `python3 engine/voice.py plain episodes/epNN-slug`.
 
   Never ask for a password or key, and never switch to another paid service by yourself.
@@ -195,7 +223,7 @@ Good examples are the narration files of episodes 1 and 2. Then run `python3 eng
 
 **4. Price it for free.** Call `creative_generate_speech` with `estimate_only: true`, `generations_count: 1`, the model, the voice and the full narration as the prompt. Read the balance with `account_get_usage` if you have it. Keep the `flow_id` it returns.
 
-**5. Ask once,** in one short message: the voice, the length, the credits it will use and what's left afterwards, that it's one take, and that you'll save it into the project. Then wait. Approving the script, or "just make it", is not this yes. If there aren't enough credits, say so and stop.
+**5. Ask once** (skip this if they picked ElevenLabs with this price in front of them), in one short message: the voice, the length, the credits it will use and what's left afterwards, that it's one take, and that you'll save it into the project. Then wait. Approving the script, or "just make it", is not this yes. If there aren't enough credits, say so and stop.
 
 **6. Generate once.** The same call with that `flow_id` and `estimate_only: false`. **Always pass `generations_count: 1`: the tool makes two paid versions if you leave it out.** Check progress with `creative_get_flow_run_status`. If it seems slow or gives an error, look at the flow before anything else. Never call it again to retry without asking: that charges again. Tell them that switching the voice in the ElevenLabs view is a new paid take.
 
@@ -203,7 +231,7 @@ Good examples are the narration files of episodes 1 and 2. Then run `python3 eng
 
 **8. Record it** in `brief.md` straight away: voice name and ID, model, settings, date, credits, `flow_id` and `generation_id`.
 
-**9. Check the words.** Run `engine/transcribe.py` and compare with the script. Tell them about anything skipped or misread.
+**9. Check the words.** Run `engine/transcribe.py` and compare with the script. Tell them about anything skipped or misread. Always give the time of the channel name so they can listen to it: written sounds can still vary from voice to voice, and a transcript can't settle it. In a voice that hasn't said the name before, offer to test that one short sentence first, with its small cost, before paying for the whole take.
 
 **10. Fix small, not whole.** For one wrong or changed line, offer to generate only that sentence in the same voice and splice it in with FFmpeg. Ask first, with the cost. For pace, change `speed` in `episode.json`, which is free.
 

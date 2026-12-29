@@ -1,6 +1,6 @@
 ---
 name: create-video
-description: The guided flow for making a new video in this repository, from a title to the finished MP4. It ALWAYS researches first, before suggesting anything: what viewers watch and ask about the given title, or what's current if there is no title yet. Then it asks exactly five follow-up questions with tailored suggestions (animation style, angle, main character, takeaway, length), saves the answers as a brief, always shows five reference frames for approval, then runs script, voice, characters, look check, build and render with the person approving each stage. Use this skill FIRST, before any other skill, whenever someone wants a new video or episode, or sends a bare title, topic or idea with no other instruction, says "let's start", "make a video about…" or "make the next episode", or wants to continue a video that has a brief.md. For a single piece of work on an existing episode, such as only a script edit or a re-render, use the specific skill instead.
+description: The guided flow for making a new video in this repository, from a title to the finished MP4. It ALWAYS researches first, before suggesting anything: what viewers watch and ask about the given title, or what's current if there is no title yet. Then it asks exactly five follow-up questions with tailored suggestions (animation style, angle, main character, takeaway, length), saves the answers as a brief, always shows five reference frames for approval, then runs script, voice (it always asks whether to use ElevenLabs or the free local Kokoro voice), characters, look check, build and render with the person approving each stage. Use this skill FIRST, before any other skill, whenever someone wants a new video or episode, or sends a bare title, topic or idea with no other instruction, says "let's start", "make a video about…" or "make the next episode", or wants to continue a video that has a brief.md. For a single piece of work on an existing episode, such as only a script edit or a re-render, use the specific skill instead.
 ---
 
 # Create a video
@@ -70,15 +70,23 @@ Show all five, one line each on what it is, and ask what to change. Rework them 
 
 Follow the `finel-script-writer` skill, using the brief and `research.md`. Show the hook and why it was chosen, the story in a few lines, the moves and the running time, and say where the full script is. Change it until they approve. **Nothing later starts before this yes**, because everything is timed to these words.
 
-## Stage 6: Voice and characters. *They approve the cost, you make them*
+## Stage 6: Voice and characters. *They choose the voice and approve the cost, you make them*
 
-You make both in ElevenLabs. Don't send the person away to fetch files.
+You make both. Don't send the person away to fetch files.
 
-1. **Prepare, for free.** Check the annotated narration (`engine/voice.py check`). Write the image prompts. Price both with free estimates.
-2. **Ask once,** in one short message: the voice and the character sheets, each with its credits, then the total and what's left. They can approve all or some.
-3. **Make exactly what they approved,** save it into the project, look at it and show it. The voice follows "Generating the audio" in the `finel-script-writer` skill. Character images follow `references/character-images.md` in this skill. Read both before any ElevenLabs call.
+1. **Prepare, for free.** Check the annotated narration (`engine/voice.py check`) and whether the local voice is installed (`python3 engine/kokoro_voice.py status`). Write the image prompts. Price the ElevenLabs voice and the character sheets with free estimates.
+2. **Always ask which voice to use. Never choose it for them,** even if they said "just make it" or an earlier episode used one. Use the question tool if you have it, with these two choices:
 
-Nothing is made without that yes, and never variants. Never use a video model: every movement in the film is animated in code. If ElevenLabs isn't connected, ask them to connect it, or to bring the files from somewhere else. While you wait, plan the shots with the `video-director` skill and start the 3D places.
+   | Choice | What to tell them |
+   |---|---|
+   | **ElevenLabs** (recommended for the final video) | The most expressive, and it acts out the tags. Costs credits: give the estimate and what's left. One take |
+   | **Kokoro, on this computer** | Free and private, with as many retakes as they like. Uses the improved recipe, but it's flatter, and it can't act: tags only change its speed and pauses. If it isn't installed, say it needs a download of about 1 GB first |
+
+   If ElevenLabs isn't connected, still offer both, and say it needs connecting first. Put the character sheets, their credits and the total in the same message, so they answer once. They can approve all or some. If they pick ElevenLabs, offer a free Kokoro draft to listen to first, so script problems are fixed before paying. Picking ElevenLabs with its price shown is the yes to that one take, unless they want the draft first or the script changes: then confirm the price again. If you couldn't show a price, ask again once you have it.
+3. **Make exactly what they approved,** save it into the project, look at it and show it. The voice follows "Generating the audio" in the `finel-script-writer` skill, which has a part for each choice. Character images follow `references/character-images.md` in this skill. Read both before any ElevenLabs call.
+4. **Record the choice** in `brief.md`. Let them hear the voice and approve it before Stage 7, because every shot is timed to it: changing the voice later means timing the film again.
+
+No credits are spent without that yes, and never on variants. Kokoro is only for the voice: character sheets still come from ElevenLabs. Never use a video model: every movement in the film is animated in code. If ElevenLabs isn't connected, ask them to connect it, or to bring the files from somewhere else. While you wait, plan the shots with the `video-director` skill and start the 3D places.
 
 ## Stage 7: Look check. *They approve it*
 
